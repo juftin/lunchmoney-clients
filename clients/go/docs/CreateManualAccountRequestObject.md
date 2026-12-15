@@ -5,11 +5,11 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | **string** | Name of the manual account | 
+**Type** | [**AccountTypeEnum**](AccountTypeEnum.md) | The type of manual account | 
+**Balance** | [**CreateManualAccountRequestObjectBalance**](CreateManualAccountRequestObjectBalance.md) |  | 
 **InstitutionName** | Pointer to **NullableString** | Name of the institution holding the manual account. If omitted or &#x60;null&#x60;, no institution name is set. | [optional] 
 **DisplayName** | Pointer to **NullableString** | Display name of the manual account. If omitted or &#x60;null&#x60;, it is derived from &#x60;institution_name&#x60; and &#x60;name&#x60;. An explicitly set display name must be unique for the budget account. | [optional] 
-**Type** | [**AccountTypeEnum**](AccountTypeEnum.md) | The type of manual account | 
 **Subtype** | Pointer to **NullableString** | Manual account subtype. If omitted or &#x60;null&#x60;, no subtype is set. Examples include retirement, checking, savings, and prepaid credit card. | [optional] 
-**Balance** | [**CreateManualAccountRequestObjectBalance**](CreateManualAccountRequestObjectBalance.md) |  | 
 **BalanceAsOf** | Pointer to **NullableString** | Date/time the balance of the manual account was last updated in ISO 8601 extended format | [optional] 
 **Currency** | Pointer to [**CurrencyEnum**](CurrencyEnum.md) | Three-letter lowercase currency code of the transaction in ISO 4217 format | [optional] 
 **Status** | Pointer to **string** | The status of the account | [optional] [default to "active"]
@@ -55,6 +55,46 @@ and a boolean to check if the value has been set.
 `func (o *CreateManualAccountRequestObject) SetName(v string)`
 
 SetName sets Name field to given value.
+
+
+### GetType
+
+`func (o *CreateManualAccountRequestObject) GetType() AccountTypeEnum`
+
+GetType returns the Type field if non-nil, zero value otherwise.
+
+### GetTypeOk
+
+`func (o *CreateManualAccountRequestObject) GetTypeOk() (*AccountTypeEnum, bool)`
+
+GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetType
+
+`func (o *CreateManualAccountRequestObject) SetType(v AccountTypeEnum)`
+
+SetType sets Type field to given value.
+
+
+### GetBalance
+
+`func (o *CreateManualAccountRequestObject) GetBalance() CreateManualAccountRequestObjectBalance`
+
+GetBalance returns the Balance field if non-nil, zero value otherwise.
+
+### GetBalanceOk
+
+`func (o *CreateManualAccountRequestObject) GetBalanceOk() (*CreateManualAccountRequestObjectBalance, bool)`
+
+GetBalanceOk returns a tuple with the Balance field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBalance
+
+`func (o *CreateManualAccountRequestObject) SetBalance(v CreateManualAccountRequestObjectBalance)`
+
+SetBalance sets Balance field to given value.
 
 
 ### GetInstitutionName
@@ -127,26 +167,6 @@ HasDisplayName returns a boolean if a field has been set.
 `func (o *CreateManualAccountRequestObject) UnsetDisplayName()`
 
 UnsetDisplayName ensures that no value is present for DisplayName, not even an explicit nil
-### GetType
-
-`func (o *CreateManualAccountRequestObject) GetType() AccountTypeEnum`
-
-GetType returns the Type field if non-nil, zero value otherwise.
-
-### GetTypeOk
-
-`func (o *CreateManualAccountRequestObject) GetTypeOk() (*AccountTypeEnum, bool)`
-
-GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetType
-
-`func (o *CreateManualAccountRequestObject) SetType(v AccountTypeEnum)`
-
-SetType sets Type field to given value.
-
-
 ### GetSubtype
 
 `func (o *CreateManualAccountRequestObject) GetSubtype() string`
@@ -182,26 +202,6 @@ HasSubtype returns a boolean if a field has been set.
 `func (o *CreateManualAccountRequestObject) UnsetSubtype()`
 
 UnsetSubtype ensures that no value is present for Subtype, not even an explicit nil
-### GetBalance
-
-`func (o *CreateManualAccountRequestObject) GetBalance() CreateManualAccountRequestObjectBalance`
-
-GetBalance returns the Balance field if non-nil, zero value otherwise.
-
-### GetBalanceOk
-
-`func (o *CreateManualAccountRequestObject) GetBalanceOk() (*CreateManualAccountRequestObjectBalance, bool)`
-
-GetBalanceOk returns a tuple with the Balance field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetBalance
-
-`func (o *CreateManualAccountRequestObject) SetBalance(v CreateManualAccountRequestObjectBalance)`
-
-SetBalance sets Balance field to given value.
-
-
 ### GetBalanceAsOf
 
 `func (o *CreateManualAccountRequestObject) GetBalanceAsOf() string`

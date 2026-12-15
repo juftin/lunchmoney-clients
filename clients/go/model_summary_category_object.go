@@ -1,9 +1,9 @@
 /*
 Lunch Money API - v2
 
-### Introduction  Welcome to the Lunch Money v2 API reference. This is the **v2.11.2** spec.  The API is available at `https://api.lunchmoney.dev/v2`. Get your access token from the [Lunch Money developers page](https://my.lunchmoney.app/developers).   **Try it from these docs**  These docs are interactive — use **Test request** on any endpoint to call the API from this page. Choose a LIVE or MOCK service from the Server dropdown. Requests sent to `https://api.lunchmoney.dev/v2` can <span class=\"red-text\"><strong>change or delete</strong></span> your data and are <span class=\"red-text\"><strong>permanent</strong></span>. See the [Getting Started Guide](https://lunchmoney.dev/v2/getting-started) before using the live API.  **Static mock server**  Explore without risk to real data. Select `https://mock.lunchmoney.dev/v2` in the Server dropdown to work with static mock data. POST, PUT, and DELETE requests will return realistic responses, but do not change the mock data.   **Client Libraries & SDKs**  An official TypeScript SDK is available on [NPM](https://www.npmjs.com/package/@lunch-money/v2-api-spec) and [GitHub](https://github.com/lunch-money/lunch-money-js-v2). For Python or other languages, see [lunchmoney-clients](https://github.com/juftin/lunchmoney-clients) or generate a client from [this OpenAPI spec](/v2/openapi).  **Migrating from v1**  The v2 API is not backwards compatible with v1. See the [Migration Guide](https://lunchmoney.dev/v2/migration-guide) for details.  **Useful links** - [Getting Started Guide](https://lunchmoney.dev/v2/getting-started) - [v2 API Overview](https://lunchmoney.dev/v2/overview) - [Version History](https://lunchmoney.dev/v2/version-history) - [Migration Guide](https://lunchmoney.dev/v2/migration-guide) - [Rate Limits](https://lunchmoney.dev/v2/rate-limits)
+### Introduction  Welcome to the Lunch Money v2 API reference. This is the **v2.11.3** spec.  The API is available at `https://api.lunchmoney.dev/v2`. Get your access token from the [Lunch Money developers page](https://my.lunchmoney.app/developers).   **Try it from these docs**  These docs are interactive — use **Test request** on any endpoint to call the API from this page. Choose a LIVE or MOCK service from the Server dropdown. Requests sent to `https://api.lunchmoney.dev/v2` can <span class=\"red-text\"><strong>change or delete</strong></span> your data and are <span class=\"red-text\"><strong>permanent</strong></span>. See the [Getting Started Guide](https://lunchmoney.dev/v2/getting-started) before using the live API.  **Static mock server**  Explore without risk to real data. Select `https://mock.lunchmoney.dev/v2` in the Server dropdown to work with static mock data. POST, PUT, and DELETE requests will return realistic responses, but do not change the mock data.   **Client Libraries & SDKs**  An official TypeScript SDK is available on [NPM](https://www.npmjs.com/package/@lunch-money/v2-api-spec) and [GitHub](https://github.com/lunch-money/lunch-money-js-v2). For Python or other languages, see [lunchmoney-clients](https://github.com/juftin/lunchmoney-clients) or generate a client from [this OpenAPI spec](/v2/openapi).  **Migrating from v1**  The v2 API is not backwards compatible with v1. See the [Migration Guide](https://lunchmoney.dev/v2/migration-guide) for details.  **Useful links** - [Getting Started Guide](https://lunchmoney.dev/v2/getting-started) - [v2 API Overview](https://lunchmoney.dev/v2/overview) - [Version History](https://lunchmoney.dev/v2/version-history) - [Migration Guide](https://lunchmoney.dev/v2/migration-guide) - [Rate Limits](https://lunchmoney.dev/v2/rate-limits)
 
-API version: 2.11.2
+API version: 2.11.3
 Contact: devsupport@lunchmoney.app
 */
 
@@ -24,6 +24,18 @@ var _ MappedNullable = &SummaryCategoryObject{}
 type SummaryCategoryObject struct {
 	// ID of the category associated with the totals.
 	CategoryId int32 `json:"category_id"`
+	// Whether this is an income category or a subcategory of an income group. Income rollover uses the account-wide `budget_rollover_left_to_budget` setting, so `rollover_option` and `totals.rollover_balance` are omitted when this is `true`.
+	IsIncome bool `json:"is_income"`
+	// Whether this category has Exclude from Budgets enabled. Categories for which this is `true` are shown only when [`include_exclude_from_budgets`](#tag/summary/GET/summary) is `true`, and their `rollover_option` and `totals.rollover_balance` are omitted.
+	ExcludeFromBudget bool `json:"exclude_from_budget"`
+	// Whether this category is a category group.
+	IsGroup bool `json:"is_group"`
+	// For a subcategory, the ID of its [category group](#tag/categories). This is `null` for a category group and for a category that is not in a group.
+	GroupId NullableInt32 `json:"group_id"`
+	// How a category group is budgeted. `true` means the group is budgeted as a group (the default). `false` means it is budgeted through its subcategories. This is `null` for categories that are not part of a group.<p> This applies to income and expense groups and describes budgeting only when `exclude_from_budget` is `false`.
+	GroupBudgetEnabled NullableBool `json:"group_budget_enabled"`
+	// The rollover setting for this category's budget. `same category` carries unspent funds into the category's next budget period. `general pool` adds them to the general rollover pool, returned as `rollover_pool` when `include_rollover_pool` is `true`. `null` means rollover is turned off for this category.<p> For a group budgeted as a group (`group_budget_enabled` is `true`), use the group's value; its subcategories omit this property. For a group budgeted through its subcategories (`group_budget_enabled` is `false`), use each subcategory's value; the group omits this property.<p> This property is also omitted for income categories, whose rollover uses `budget_rollover_left_to_budget` from [GET /budgets/settings](#tag/budgets/GET/budgets/settings), and for categories with `exclude_from_budget` set to `true`.<p> For an aligned response covering a single budget period, `totals.rollover_balance` describes any same-category rollover balance carried into the period.
+	RolloverOption NullableString `json:"rollover_option,omitempty"`
 	Totals SummaryCategoryTotalsObject `json:"totals"`
 	// A list of objects describing the budget activity for each period within the range. This property is only present when `include_occurrences` is true.<p> For aligned ranges, there is one occurrence for each budget period in the range; for non-aligned, only periods fully contained in the range are included.<p> If `include_past_budget_dates` is also `true`, the three budget periods prior to the range are also included.
 	Occurrences []SummaryCategoryOccurrenceObject `json:"occurrences,omitempty"`
@@ -35,9 +47,14 @@ type _SummaryCategoryObject SummaryCategoryObject
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSummaryCategoryObject(categoryId int32, totals SummaryCategoryTotalsObject) *SummaryCategoryObject {
+func NewSummaryCategoryObject(categoryId int32, isIncome bool, excludeFromBudget bool, isGroup bool, groupId NullableInt32, groupBudgetEnabled NullableBool, totals SummaryCategoryTotalsObject) *SummaryCategoryObject {
 	this := SummaryCategoryObject{}
 	this.CategoryId = categoryId
+	this.IsIncome = isIncome
+	this.ExcludeFromBudget = excludeFromBudget
+	this.IsGroup = isGroup
+	this.GroupId = groupId
+	this.GroupBudgetEnabled = groupBudgetEnabled
 	this.Totals = totals
 	return &this
 }
@@ -72,6 +89,172 @@ func (o *SummaryCategoryObject) GetCategoryIdOk() (*int32, bool) {
 // SetCategoryId sets field value
 func (o *SummaryCategoryObject) SetCategoryId(v int32) {
 	o.CategoryId = v
+}
+
+// GetIsIncome returns the IsIncome field value
+func (o *SummaryCategoryObject) GetIsIncome() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.IsIncome
+}
+
+// GetIsIncomeOk returns a tuple with the IsIncome field value
+// and a boolean to check if the value has been set.
+func (o *SummaryCategoryObject) GetIsIncomeOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.IsIncome, true
+}
+
+// SetIsIncome sets field value
+func (o *SummaryCategoryObject) SetIsIncome(v bool) {
+	o.IsIncome = v
+}
+
+// GetExcludeFromBudget returns the ExcludeFromBudget field value
+func (o *SummaryCategoryObject) GetExcludeFromBudget() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.ExcludeFromBudget
+}
+
+// GetExcludeFromBudgetOk returns a tuple with the ExcludeFromBudget field value
+// and a boolean to check if the value has been set.
+func (o *SummaryCategoryObject) GetExcludeFromBudgetOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ExcludeFromBudget, true
+}
+
+// SetExcludeFromBudget sets field value
+func (o *SummaryCategoryObject) SetExcludeFromBudget(v bool) {
+	o.ExcludeFromBudget = v
+}
+
+// GetIsGroup returns the IsGroup field value
+func (o *SummaryCategoryObject) GetIsGroup() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.IsGroup
+}
+
+// GetIsGroupOk returns a tuple with the IsGroup field value
+// and a boolean to check if the value has been set.
+func (o *SummaryCategoryObject) GetIsGroupOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.IsGroup, true
+}
+
+// SetIsGroup sets field value
+func (o *SummaryCategoryObject) SetIsGroup(v bool) {
+	o.IsGroup = v
+}
+
+// GetGroupId returns the GroupId field value
+// If the value is explicit nil, the zero value for int32 will be returned
+func (o *SummaryCategoryObject) GetGroupId() int32 {
+	if o == nil || o.GroupId.Get() == nil {
+		var ret int32
+		return ret
+	}
+
+	return *o.GroupId.Get()
+}
+
+// GetGroupIdOk returns a tuple with the GroupId field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SummaryCategoryObject) GetGroupIdOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.GroupId.Get(), o.GroupId.IsSet()
+}
+
+// SetGroupId sets field value
+func (o *SummaryCategoryObject) SetGroupId(v int32) {
+	o.GroupId.Set(&v)
+}
+
+// GetGroupBudgetEnabled returns the GroupBudgetEnabled field value
+// If the value is explicit nil, the zero value for bool will be returned
+func (o *SummaryCategoryObject) GetGroupBudgetEnabled() bool {
+	if o == nil || o.GroupBudgetEnabled.Get() == nil {
+		var ret bool
+		return ret
+	}
+
+	return *o.GroupBudgetEnabled.Get()
+}
+
+// GetGroupBudgetEnabledOk returns a tuple with the GroupBudgetEnabled field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SummaryCategoryObject) GetGroupBudgetEnabledOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.GroupBudgetEnabled.Get(), o.GroupBudgetEnabled.IsSet()
+}
+
+// SetGroupBudgetEnabled sets field value
+func (o *SummaryCategoryObject) SetGroupBudgetEnabled(v bool) {
+	o.GroupBudgetEnabled.Set(&v)
+}
+
+// GetRolloverOption returns the RolloverOption field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *SummaryCategoryObject) GetRolloverOption() string {
+	if o == nil || IsNil(o.RolloverOption.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.RolloverOption.Get()
+}
+
+// GetRolloverOptionOk returns a tuple with the RolloverOption field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SummaryCategoryObject) GetRolloverOptionOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RolloverOption.Get(), o.RolloverOption.IsSet()
+}
+
+// HasRolloverOption returns a boolean if a field has been set.
+func (o *SummaryCategoryObject) HasRolloverOption() bool {
+	if o != nil && o.RolloverOption.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRolloverOption gets a reference to the given NullableString and assigns it to the RolloverOption field.
+func (o *SummaryCategoryObject) SetRolloverOption(v string) {
+	o.RolloverOption.Set(&v)
+}
+// SetRolloverOptionNil sets the value for RolloverOption to be an explicit nil
+func (o *SummaryCategoryObject) SetRolloverOptionNil() {
+	o.RolloverOption.Set(nil)
+}
+
+// UnsetRolloverOption ensures that no value is present for RolloverOption, not even an explicit nil
+func (o *SummaryCategoryObject) UnsetRolloverOption() {
+	o.RolloverOption.Unset()
 }
 
 // GetTotals returns the Totals field value
@@ -141,6 +324,14 @@ func (o SummaryCategoryObject) MarshalJSON() ([]byte, error) {
 func (o SummaryCategoryObject) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["category_id"] = o.CategoryId
+	toSerialize["is_income"] = o.IsIncome
+	toSerialize["exclude_from_budget"] = o.ExcludeFromBudget
+	toSerialize["is_group"] = o.IsGroup
+	toSerialize["group_id"] = o.GroupId.Get()
+	toSerialize["group_budget_enabled"] = o.GroupBudgetEnabled.Get()
+	if o.RolloverOption.IsSet() {
+		toSerialize["rollover_option"] = o.RolloverOption.Get()
+	}
 	toSerialize["totals"] = o.Totals
 	if !IsNil(o.Occurrences) {
 		toSerialize["occurrences"] = o.Occurrences
@@ -154,6 +345,11 @@ func (o *SummaryCategoryObject) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"category_id",
+		"is_income",
+		"exclude_from_budget",
+		"is_group",
+		"group_id",
+		"group_budget_enabled",
 		"totals",
 	}
 

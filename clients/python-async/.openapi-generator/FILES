@@ -15,10 +15,9 @@ docs/BalanceHistorySourceCryptoSynced.md
 docs/BalanceHistorySourceDeleted.md
 docs/BalanceHistorySourceManual.md
 docs/BalanceHistorySourcePlaid.md
-docs/BalanceHistoryUpdateItemObject.md
-docs/BalanceHistoryUpdateItemObjectBalance.md
+docs/BalanceHistoryUpdateItemRequestObject.md
+docs/BalanceHistoryUpdateItemRequestObjectBalance.md
 docs/BudgetInvalidPeriodErrorObject.md
-docs/BudgetObject.md
 docs/BudgetSettingsResponseObject.md
 docs/BudgetUpsertResponseObject.md
 docs/BudgetsApi.md
@@ -165,10 +164,9 @@ lunchmoney/models/balance_history_source_crypto_synced.py
 lunchmoney/models/balance_history_source_deleted.py
 lunchmoney/models/balance_history_source_manual.py
 lunchmoney/models/balance_history_source_plaid.py
-lunchmoney/models/balance_history_update_item_object.py
-lunchmoney/models/balance_history_update_item_object_balance.py
+lunchmoney/models/balance_history_update_item_request_object.py
+lunchmoney/models/balance_history_update_item_request_object_balance.py
 lunchmoney/models/budget_invalid_period_error_object.py
-lunchmoney/models/budget_object.py
 lunchmoney/models/budget_settings_response_object.py
 lunchmoney/models/budget_upsert_response_object.py
 lunchmoney/models/category_object.py
@@ -273,4 +271,6 @@ setup.cfg
 setup.py
 test-requirements.txt
 test/__init__.py
+test/test_balance_history_update_item_request_object.py
+test/test_balance_history_update_item_request_object_balance.py
 tox.ini

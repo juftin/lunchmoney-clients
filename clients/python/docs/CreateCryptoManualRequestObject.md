@@ -6,10 +6,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **str** | User-defined name for the manual crypto asset | 
-**display_name** | **str** | Display name for the manual crypto asset. If omitted or &#x60;null&#x60;, clients may derive one from &#x60;institution_name&#x60; + &#x60;name&#x60;. | [optional] 
-**institution_name** | **str** | Institution or wallet provider display name. If omitted or &#x60;null&#x60;, no institution name is set. | [optional] 
 **balance** | [**CreateCryptoManualRequestObjectBalance**](CreateCryptoManualRequestObjectBalance.md) |  | 
 **symbol** | **str** | Cryptocurrency symbol to track. Must match the &#x60;symbol&#x60; of one of the supported cryptocurrencies returned by &#x60;GET /cryptocurrencies&#x60;. | 
+**display_name** | **str** | Display name for the manual crypto asset. If omitted or &#x60;null&#x60;, clients may derive one from &#x60;institution_name&#x60; + &#x60;name&#x60;. | [optional] 
+**institution_name** | **str** | Institution or wallet provider display name. If omitted or &#x60;null&#x60;, no institution name is set. | [optional] 
 
 ## Example
 

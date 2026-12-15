@@ -1,9 +1,9 @@
 /*
 Lunch Money API - v2
 
-### Introduction  Welcome to the Lunch Money v2 API reference. This is the **v2.11.2** spec.  The API is available at `https://api.lunchmoney.dev/v2`. Get your access token from the [Lunch Money developers page](https://my.lunchmoney.app/developers).   **Try it from these docs**  These docs are interactive — use **Test request** on any endpoint to call the API from this page. Choose a LIVE or MOCK service from the Server dropdown. Requests sent to `https://api.lunchmoney.dev/v2` can <span class=\"red-text\"><strong>change or delete</strong></span> your data and are <span class=\"red-text\"><strong>permanent</strong></span>. See the [Getting Started Guide](https://lunchmoney.dev/v2/getting-started) before using the live API.  **Static mock server**  Explore without risk to real data. Select `https://mock.lunchmoney.dev/v2` in the Server dropdown to work with static mock data. POST, PUT, and DELETE requests will return realistic responses, but do not change the mock data.   **Client Libraries & SDKs**  An official TypeScript SDK is available on [NPM](https://www.npmjs.com/package/@lunch-money/v2-api-spec) and [GitHub](https://github.com/lunch-money/lunch-money-js-v2). For Python or other languages, see [lunchmoney-clients](https://github.com/juftin/lunchmoney-clients) or generate a client from [this OpenAPI spec](/v2/openapi).  **Migrating from v1**  The v2 API is not backwards compatible with v1. See the [Migration Guide](https://lunchmoney.dev/v2/migration-guide) for details.  **Useful links** - [Getting Started Guide](https://lunchmoney.dev/v2/getting-started) - [v2 API Overview](https://lunchmoney.dev/v2/overview) - [Version History](https://lunchmoney.dev/v2/version-history) - [Migration Guide](https://lunchmoney.dev/v2/migration-guide) - [Rate Limits](https://lunchmoney.dev/v2/rate-limits)
+### Introduction  Welcome to the Lunch Money v2 API reference. This is the **v2.11.3** spec.  The API is available at `https://api.lunchmoney.dev/v2`. Get your access token from the [Lunch Money developers page](https://my.lunchmoney.app/developers).   **Try it from these docs**  These docs are interactive — use **Test request** on any endpoint to call the API from this page. Choose a LIVE or MOCK service from the Server dropdown. Requests sent to `https://api.lunchmoney.dev/v2` can <span class=\"red-text\"><strong>change or delete</strong></span> your data and are <span class=\"red-text\"><strong>permanent</strong></span>. See the [Getting Started Guide](https://lunchmoney.dev/v2/getting-started) before using the live API.  **Static mock server**  Explore without risk to real data. Select `https://mock.lunchmoney.dev/v2` in the Server dropdown to work with static mock data. POST, PUT, and DELETE requests will return realistic responses, but do not change the mock data.   **Client Libraries & SDKs**  An official TypeScript SDK is available on [NPM](https://www.npmjs.com/package/@lunch-money/v2-api-spec) and [GitHub](https://github.com/lunch-money/lunch-money-js-v2). For Python or other languages, see [lunchmoney-clients](https://github.com/juftin/lunchmoney-clients) or generate a client from [this OpenAPI spec](/v2/openapi).  **Migrating from v1**  The v2 API is not backwards compatible with v1. See the [Migration Guide](https://lunchmoney.dev/v2/migration-guide) for details.  **Useful links** - [Getting Started Guide](https://lunchmoney.dev/v2/getting-started) - [v2 API Overview](https://lunchmoney.dev/v2/overview) - [Version History](https://lunchmoney.dev/v2/version-history) - [Migration Guide](https://lunchmoney.dev/v2/migration-guide) - [Rate Limits](https://lunchmoney.dev/v2/rate-limits)
 
-API version: 2.11.2
+API version: 2.11.3
 Contact: devsupport@lunchmoney.app
 */
 
@@ -26,10 +26,12 @@ type SummaryCategoryTotalsObject struct {
 	OtherActivity float32 `json:"other_activity"`
 	// Total recurring activity, in the user's default currency, for the category within the given date range.<br> The total activity for the category is the sum of this and the other_activity.
 	RecurringActivity float32 `json:"recurring_activity"`
-	// Total budgeted amount, in the user's default currency, for the category within the given date range or null if the category is not budgeted. This property will not be present in a non-aligned response.
+	// Total budgeted amount, in the user's default currency, for the category within the given date range or `null` if the category is not budgeted. This property is omitted from a non-aligned response.<p> For a category group, this is the group's budget when one is set. Otherwise, it is the sum of its subcategories' budgets. When the group has a budget, its subcategories' budgets are not added to it.
 	Budgeted NullableFloat32 `json:"budgeted,omitempty"`
-	// Total amount of funds available, in the user's default currency, for the category within the given date range. This property will not be present in a non-aligned response.
+	// Total amount of funds available, in the user's default currency, for the category within the given date range. This property is omitted from a non-aligned response.  When rollover applies to a category, `available` is `null` for an aligned range covering several budget periods because the range has no single amount available. Request one budget period to get the amount available at its end.  How this value is calculated depends on whether the category belongs to a group and how rollover is configured:  - **Category group budgeted as a group:** The group's budget, plus any rolled-over funds, minus activity for the group and all its subcategories. - **Subcategory of a group budgeted as a group:** Its own budget (zero when `budgeted` is `null`) minus its own activity. It does not include rolled-over funds and can be negative while the group still has funds; use the group's `available` to see what remains. - **Category group budgeted through its subcategories:** The sum of its subcategories' `available` values. For an aligned range covering several budget periods, this is `null` when any subcategory's `available` is `null`. - **Category not in a group or subcategory of a group budgeted through its subcategories:** Its budget minus its activity. When `rollover_option` is `same category`, it also includes funds carried from prior periods. For `general pool` rollover and for income categories, carried funds are returned in `rollover_pool` instead of `available`.
 	Available NullableFloat32 `json:"available,omitempty"`
+	// The amount, in the user's default currency, that this category carries into the budget period covered by the request. `available` equals this value plus `budgeted` (treat `null` as zero) minus the category's activity for the request. This property is returned only for an aligned response that covers a single budget period.  Whether this property is returned, and what it includes, depends on the category's grouping and rollover settings:  - **Category group budgeted as a group:** When `rollover_option` is `same category`, `rollover_balance` is one balance for the whole group, including all subcategory activity. - **Subcategory of a group budgeted as a group:** This property is omitted because the group carries one balance for the whole group. - **Category group budgeted through its subcategories:** `rollover_balance` is returned when at least one subcategory uses `same category` rollover. It is the sum of the `totals.rollover_balance` values for those subcategories. The group continues to omit `rollover_option`. - **Category not in a group or subcategory of a group budgeted through its subcategories:** `rollover_balance` is present only when `rollover_option` is `same category`. For categories with a `general pool` rollover, see `rollover_pool` for the amount of funds in the pool (requires `include_rollover_pool=true`).
+	RolloverBalance *float32 `json:"rollover_balance,omitempty"`
 	// Total expected recurring activity, in the user's default currency, that has not yet occurred for the category within the given date range.
 	RecurringRemaining float32 `json:"recurring_remaining"`
 	// Total expected recurring activity for the category within the given date range.
@@ -191,6 +193,38 @@ func (o *SummaryCategoryTotalsObject) UnsetAvailable() {
 	o.Available.Unset()
 }
 
+// GetRolloverBalance returns the RolloverBalance field value if set, zero value otherwise.
+func (o *SummaryCategoryTotalsObject) GetRolloverBalance() float32 {
+	if o == nil || IsNil(o.RolloverBalance) {
+		var ret float32
+		return ret
+	}
+	return *o.RolloverBalance
+}
+
+// GetRolloverBalanceOk returns a tuple with the RolloverBalance field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SummaryCategoryTotalsObject) GetRolloverBalanceOk() (*float32, bool) {
+	if o == nil || IsNil(o.RolloverBalance) {
+		return nil, false
+	}
+	return o.RolloverBalance, true
+}
+
+// HasRolloverBalance returns a boolean if a field has been set.
+func (o *SummaryCategoryTotalsObject) HasRolloverBalance() bool {
+	if o != nil && !IsNil(o.RolloverBalance) {
+		return true
+	}
+
+	return false
+}
+
+// SetRolloverBalance gets a reference to the given float32 and assigns it to the RolloverBalance field.
+func (o *SummaryCategoryTotalsObject) SetRolloverBalance(v float32) {
+	o.RolloverBalance = &v
+}
+
 // GetRecurringRemaining returns the RecurringRemaining field value
 func (o *SummaryCategoryTotalsObject) GetRecurringRemaining() float32 {
 	if o == nil {
@@ -256,6 +290,9 @@ func (o SummaryCategoryTotalsObject) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Available.IsSet() {
 		toSerialize["available"] = o.Available.Get()
+	}
+	if !IsNil(o.RolloverBalance) {
+		toSerialize["rollover_balance"] = o.RolloverBalance
 	}
 	toSerialize["recurring_remaining"] = o.RecurringRemaining
 	toSerialize["recurring_expected"] = o.RecurringExpected

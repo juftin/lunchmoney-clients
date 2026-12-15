@@ -1,9 +1,9 @@
 /*
 Lunch Money API - v2
 
-### Introduction  Welcome to the Lunch Money v2 API reference. This is the **v2.11.2** spec.  The API is available at `https://api.lunchmoney.dev/v2`. Get your access token from the [Lunch Money developers page](https://my.lunchmoney.app/developers).   **Try it from these docs**  These docs are interactive — use **Test request** on any endpoint to call the API from this page. Choose a LIVE or MOCK service from the Server dropdown. Requests sent to `https://api.lunchmoney.dev/v2` can <span class=\"red-text\"><strong>change or delete</strong></span> your data and are <span class=\"red-text\"><strong>permanent</strong></span>. See the [Getting Started Guide](https://lunchmoney.dev/v2/getting-started) before using the live API.  **Static mock server**  Explore without risk to real data. Select `https://mock.lunchmoney.dev/v2` in the Server dropdown to work with static mock data. POST, PUT, and DELETE requests will return realistic responses, but do not change the mock data.   **Client Libraries & SDKs**  An official TypeScript SDK is available on [NPM](https://www.npmjs.com/package/@lunch-money/v2-api-spec) and [GitHub](https://github.com/lunch-money/lunch-money-js-v2). For Python or other languages, see [lunchmoney-clients](https://github.com/juftin/lunchmoney-clients) or generate a client from [this OpenAPI spec](/v2/openapi).  **Migrating from v1**  The v2 API is not backwards compatible with v1. See the [Migration Guide](https://lunchmoney.dev/v2/migration-guide) for details.  **Useful links** - [Getting Started Guide](https://lunchmoney.dev/v2/getting-started) - [v2 API Overview](https://lunchmoney.dev/v2/overview) - [Version History](https://lunchmoney.dev/v2/version-history) - [Migration Guide](https://lunchmoney.dev/v2/migration-guide) - [Rate Limits](https://lunchmoney.dev/v2/rate-limits)
+### Introduction  Welcome to the Lunch Money v2 API reference. This is the **v2.11.3** spec.  The API is available at `https://api.lunchmoney.dev/v2`. Get your access token from the [Lunch Money developers page](https://my.lunchmoney.app/developers).   **Try it from these docs**  These docs are interactive — use **Test request** on any endpoint to call the API from this page. Choose a LIVE or MOCK service from the Server dropdown. Requests sent to `https://api.lunchmoney.dev/v2` can <span class=\"red-text\"><strong>change or delete</strong></span> your data and are <span class=\"red-text\"><strong>permanent</strong></span>. See the [Getting Started Guide](https://lunchmoney.dev/v2/getting-started) before using the live API.  **Static mock server**  Explore without risk to real data. Select `https://mock.lunchmoney.dev/v2` in the Server dropdown to work with static mock data. POST, PUT, and DELETE requests will return realistic responses, but do not change the mock data.   **Client Libraries & SDKs**  An official TypeScript SDK is available on [NPM](https://www.npmjs.com/package/@lunch-money/v2-api-spec) and [GitHub](https://github.com/lunch-money/lunch-money-js-v2). For Python or other languages, see [lunchmoney-clients](https://github.com/juftin/lunchmoney-clients) or generate a client from [this OpenAPI spec](/v2/openapi).  **Migrating from v1**  The v2 API is not backwards compatible with v1. See the [Migration Guide](https://lunchmoney.dev/v2/migration-guide) for details.  **Useful links** - [Getting Started Guide](https://lunchmoney.dev/v2/getting-started) - [v2 API Overview](https://lunchmoney.dev/v2/overview) - [Version History](https://lunchmoney.dev/v2/version-history) - [Migration Guide](https://lunchmoney.dev/v2/migration-guide) - [Rate Limits](https://lunchmoney.dev/v2/rate-limits)
 
-API version: 2.11.2
+API version: 2.11.3
 Contact: devsupport@lunchmoney.app
 */
 
@@ -24,13 +24,13 @@ var _ MappedNullable = &CreateCryptoManualRequestObject{}
 type CreateCryptoManualRequestObject struct {
 	// User-defined name for the manual crypto asset
 	Name string `json:"name"`
+	Balance CreateCryptoManualRequestObjectBalance `json:"balance"`
+	// Cryptocurrency symbol to track. Must match the `symbol` of one of the supported cryptocurrencies returned by `GET /cryptocurrencies`.
+	Symbol string `json:"symbol"`
 	// Display name for the manual crypto asset. If omitted or `null`, clients may derive one from `institution_name` + `name`.
 	DisplayName NullableString `json:"display_name,omitempty"`
 	// Institution or wallet provider display name. If omitted or `null`, no institution name is set.
 	InstitutionName NullableString `json:"institution_name,omitempty"`
-	Balance CreateCryptoManualRequestObjectBalance `json:"balance"`
-	// Cryptocurrency symbol to track. Must match the `symbol` of one of the supported cryptocurrencies returned by `GET /cryptocurrencies`.
-	Symbol string `json:"symbol"`
 }
 
 type _CreateCryptoManualRequestObject CreateCryptoManualRequestObject
@@ -77,6 +77,54 @@ func (o *CreateCryptoManualRequestObject) GetNameOk() (*string, bool) {
 // SetName sets field value
 func (o *CreateCryptoManualRequestObject) SetName(v string) {
 	o.Name = v
+}
+
+// GetBalance returns the Balance field value
+func (o *CreateCryptoManualRequestObject) GetBalance() CreateCryptoManualRequestObjectBalance {
+	if o == nil {
+		var ret CreateCryptoManualRequestObjectBalance
+		return ret
+	}
+
+	return o.Balance
+}
+
+// GetBalanceOk returns a tuple with the Balance field value
+// and a boolean to check if the value has been set.
+func (o *CreateCryptoManualRequestObject) GetBalanceOk() (*CreateCryptoManualRequestObjectBalance, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Balance, true
+}
+
+// SetBalance sets field value
+func (o *CreateCryptoManualRequestObject) SetBalance(v CreateCryptoManualRequestObjectBalance) {
+	o.Balance = v
+}
+
+// GetSymbol returns the Symbol field value
+func (o *CreateCryptoManualRequestObject) GetSymbol() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Symbol
+}
+
+// GetSymbolOk returns a tuple with the Symbol field value
+// and a boolean to check if the value has been set.
+func (o *CreateCryptoManualRequestObject) GetSymbolOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Symbol, true
+}
+
+// SetSymbol sets field value
+func (o *CreateCryptoManualRequestObject) SetSymbol(v string) {
+	o.Symbol = v
 }
 
 // GetDisplayName returns the DisplayName field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -163,54 +211,6 @@ func (o *CreateCryptoManualRequestObject) UnsetInstitutionName() {
 	o.InstitutionName.Unset()
 }
 
-// GetBalance returns the Balance field value
-func (o *CreateCryptoManualRequestObject) GetBalance() CreateCryptoManualRequestObjectBalance {
-	if o == nil {
-		var ret CreateCryptoManualRequestObjectBalance
-		return ret
-	}
-
-	return o.Balance
-}
-
-// GetBalanceOk returns a tuple with the Balance field value
-// and a boolean to check if the value has been set.
-func (o *CreateCryptoManualRequestObject) GetBalanceOk() (*CreateCryptoManualRequestObjectBalance, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Balance, true
-}
-
-// SetBalance sets field value
-func (o *CreateCryptoManualRequestObject) SetBalance(v CreateCryptoManualRequestObjectBalance) {
-	o.Balance = v
-}
-
-// GetSymbol returns the Symbol field value
-func (o *CreateCryptoManualRequestObject) GetSymbol() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Symbol
-}
-
-// GetSymbolOk returns a tuple with the Symbol field value
-// and a boolean to check if the value has been set.
-func (o *CreateCryptoManualRequestObject) GetSymbolOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Symbol, true
-}
-
-// SetSymbol sets field value
-func (o *CreateCryptoManualRequestObject) SetSymbol(v string) {
-	o.Symbol = v
-}
-
 func (o CreateCryptoManualRequestObject) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -222,14 +222,14 @@ func (o CreateCryptoManualRequestObject) MarshalJSON() ([]byte, error) {
 func (o CreateCryptoManualRequestObject) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["name"] = o.Name
+	toSerialize["balance"] = o.Balance
+	toSerialize["symbol"] = o.Symbol
 	if o.DisplayName.IsSet() {
 		toSerialize["display_name"] = o.DisplayName.Get()
 	}
 	if o.InstitutionName.IsSet() {
 		toSerialize["institution_name"] = o.InstitutionName.Get()
 	}
-	toSerialize["balance"] = o.Balance
-	toSerialize["symbol"] = o.Symbol
 	return toSerialize, nil
 }
 

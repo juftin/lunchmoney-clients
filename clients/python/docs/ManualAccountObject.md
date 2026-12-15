@@ -19,11 +19,11 @@ Name | Type | Description | Notes
 **status** | **str** | The status of the account | 
 **closed_on** | **date** | The date this account was closed in YYYY-MM-DD format. Will be null if the account has not been marked as closed. | 
 **external_id** | **str** | An optional external_id that may be set or updated via the API | 
-**custom_metadata** | **Dict[str, object]** | User defined JSON data that can be set or cleared via the API | [optional] 
 **exclude_from_transactions** | **bool** | If true, this account will not show up as an option for assignment when creating transactions manually | [default to False]
 **created_by_name** | **str** | The name of the user who created the account | 
 **created_at** | **datetime** | Date/time the account was created in ISO 8601 extended format | 
 **updated_at** | **datetime** | Date/time the account was last updated in ISO 8601 extended format | 
+**custom_metadata** | **Dict[str, object]** | User defined JSON data that can be set or cleared via the API | [optional] 
 
 ## Example
 
