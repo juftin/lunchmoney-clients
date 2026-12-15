@@ -45,7 +45,7 @@ async with lunchmoney.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = lunchmoney.SummaryApi(api_client)
     start_date = '2025-07-01' # date | Start of date range in ISO 8601 date format (YYYY-MM-DD).
-    end_date = '2025-08-31' # date | End of date range in ISO 8601 date format (YYYY-MM-DD).
+    end_date = '2025-07-31' # date | End of date range in ISO 8601 date format (YYYY-MM-DD).
     include_exclude_from_budgets = False # bool | Enable to include categories that have the 'Exclude from Budgets' flag set in the returned `categories` array. (optional) (default to False)
     include_occurrences = False # bool | Enable to include an `occurrences` array for each category in an aligned response. Each array will include an object for each budget period that falls within the specified date range which includes details on the activity for the budget period. (optional) (default to False)
     include_past_budget_dates = False # bool | Enable to include the three budget occurrences prior to the start date in the `occurrences` array for each category in an aligned response. This property is ignored if `include_occurrences` is not also set to `true`. (optional) (default to False)

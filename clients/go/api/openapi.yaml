@@ -5,7 +5,7 @@ info:
   description: |-
     ### Introduction
 
-    Welcome to the Lunch Money v2 API reference. This is the **v2.11.2** spec.
+    Welcome to the Lunch Money v2 API reference. This is the **v2.11.3** spec.
 
     The API is available at `https://api.lunchmoney.dev/v2`. Get your access token from the [Lunch Money developers page](https://my.lunchmoney.app/developers).
 
@@ -42,7 +42,7 @@ info:
     url: http://www.apache.org/licenses/LICENSE-2.0.html
   termsOfService: https://lunchmoney.dev/#current-status
   title: Lunch Money API - v2
-  version: 2.11.2
+  version: 2.11.3
 servers:
 - description: ⚠ LIVE — changes real Lunch Money data
   url: https://api.lunchmoney.dev/v2
@@ -626,7 +626,7 @@ paths:
           aligned monthly:
             description: Last day of month for aligned budget periods
             summary: End date for monthly budget period
-            value: 2025-08-31
+            value: 2025-07-31
           not aligned:
             description: Date that doesn't align with budget periods
             summary: End date for non-aligned period
@@ -698,19 +698,25 @@ paths:
             application/json:
               examples:
                 aligned monthly:
-                  description: Example response for a date range that aligns with
-                    monthly budget periods (1st to last day of month) with occurrences
-                    included
+                  description: Aligned monthly summary demonstrating category and
+                    group rollover settings.
                   summary: Monthly budget summary aligned with budget periods
                   value:
                     aligned: true
                     categories:
                     - category_id: 315177
+                      is_income: false
+                      exclude_from_budget: false
+                      is_group: false
+                      group_id: null
+                      group_budget_enabled: null
+                      rollover_option: same category
                       totals:
                         other_activity: 156.64
                         recurring_activity: 0
                         budgeted: 500
-                        available: 343.36
+                        available: 418.36
+                        rollover_balance: 75
                         recurring_remaining: 0
                         recurring_expected: 0
                       occurrences:
@@ -719,20 +725,17 @@ paths:
                         end_date: 2025-07-31
                         other_activity: 156.64
                         recurring_activity: 0
-                        budgeted: 500
-                        budgeted_amount: "500.0000"
+                        budgeted: 400
+                        budgeted_amount: "400.0000"
                         budgeted_currency: usd
                         notes: Monthly budget allocation
-                      - in_range: true
-                        start_date: 2025-08-01
-                        end_date: 2025-08-31
-                        other_activity: 0
-                        recurring_activity: 0
-                        budgeted: 500
-                        budgeted_amount: "500.0000"
-                        budgeted_currency: usd
-                        notes: Adjusted for seasonal spending
                     - category_id: 315628
+                      is_income: false
+                      exclude_from_budget: false
+                      is_group: false
+                      group_id: null
+                      group_budget_enabled: null
+                      rollover_option: general pool
                       totals:
                         other_activity: 424.8
                         recurring_activity: 0
@@ -750,16 +753,13 @@ paths:
                         budgeted_amount: "200.0000"
                         budgeted_currency: usd
                         notes: Based on previous month's activity
-                      - in_range: true
-                        start_date: 2025-08-01
-                        end_date: 2025-08-31
-                        other_activity: 0
-                        recurring_activity: 0
-                        budgeted: 200
-                        budgeted_amount: "200.0000"
-                        budgeted_currency: usd
-                        notes: Emergency fund contribution
                     - category_id: 86
+                      is_income: false
+                      exclude_from_budget: false
+                      is_group: false
+                      group_id: null
+                      group_budget_enabled: null
+                      rollover_option: null
                       totals:
                         other_activity: 25.69
                         recurring_activity: 0
@@ -777,15 +777,164 @@ paths:
                         budgeted_amount: "200.0000"
                         budgeted_currency: usd
                         notes: Holiday spending budget
-                      - in_range: true
-                        start_date: 2025-08-01
-                        end_date: 2025-08-31
-                        other_activity: 0
+                    - category_id: 88
+                      is_income: true
+                      exclude_from_budget: false
+                      is_group: false
+                      group_id: null
+                      group_budget_enabled: null
+                      totals:
+                        other_activity: -2501.68
+                        recurring_activity: 0
+                        budgeted: null
+                        available: null
+                        recurring_remaining: 0
+                        recurring_expected: -2501.68
+                    - category_id: 400001
+                      is_income: false
+                      exclude_from_budget: false
+                      is_group: true
+                      group_id: null
+                      group_budget_enabled: true
+                      rollover_option: same category
+                      totals:
+                        other_activity: 300
+                        recurring_activity: 0
+                        budgeted: 600
+                        available: 350
+                        rollover_balance: 50
+                        recurring_remaining: 0
+                        recurring_expected: 0
+                    - category_id: 400002
+                      is_income: false
+                      exclude_from_budget: false
+                      is_group: false
+                      group_id: 400001
+                      group_budget_enabled: true
+                      totals:
+                        other_activity: 120
+                        recurring_activity: 0
+                        budgeted: null
+                        available: -120
+                        recurring_remaining: 0
+                        recurring_expected: 0
+                    - category_id: 400003
+                      is_income: false
+                      exclude_from_budget: false
+                      is_group: false
+                      group_id: 400001
+                      group_budget_enabled: true
+                      totals:
+                        other_activity: 180
+                        recurring_activity: 0
+                        budgeted: null
+                        available: -180
+                        recurring_remaining: 0
+                        recurring_expected: 0
+                group budgeted through subcategories:
+                  description: "Aligned monthly summary with subcategory-level rollover,\
+                    \ its group aggregate, and an excluded category included by `include_exclude_from_budgets=true`."
+                  summary: Group budgeted through its subcategories
+                  value:
+                    aligned: true
+                    categories:
+                    - category_id: 410000
+                      is_income: false
+                      exclude_from_budget: false
+                      is_group: true
+                      group_id: null
+                      group_budget_enabled: false
+                      totals:
+                        other_activity: 225
+                        recurring_activity: 0
+                        budgeted: 600
+                        available: 425
+                        rollover_balance: 50
+                        recurring_remaining: 0
+                        recurring_expected: 0
+                    - category_id: 410001
+                      is_income: false
+                      exclude_from_budget: false
+                      is_group: false
+                      group_id: 410000
+                      group_budget_enabled: false
+                      rollover_option: same category
+                      totals:
+                        other_activity: 150
+                        recurring_activity: 0
+                        budgeted: 400
+                        available: 300
+                        rollover_balance: 50
+                        recurring_remaining: 0
+                        recurring_expected: 0
+                    - category_id: 410002
+                      is_income: false
+                      exclude_from_budget: false
+                      is_group: false
+                      group_id: 410000
+                      group_budget_enabled: false
+                      rollover_option: general pool
+                      totals:
+                        other_activity: 75
                         recurring_activity: 0
                         budgeted: 200
-                        budgeted_amount: "200.0000"
+                        available: 125
+                        recurring_remaining: 0
+                        recurring_expected: 0
+                    - category_id: 410003
+                      is_income: false
+                      exclude_from_budget: true
+                      is_group: false
+                      group_id: null
+                      group_budget_enabled: null
+                      totals:
+                        other_activity: 0
+                        recurring_activity: 0
+                        budgeted: null
+                        available: null
+                        recurring_remaining: 0
+                        recurring_expected: 0
+                aligned multiple periods:
+                  description: Aligned two-period summary showing that a category
+                    using `same category` rollover has no single amount available
+                    and omits `rollover_balance`.
+                  summary: Budget summary for multiple aligned periods
+                  value:
+                    aligned: true
+                    categories:
+                    - category_id: 315177
+                      is_income: false
+                      exclude_from_budget: false
+                      is_group: false
+                      group_id: null
+                      group_budget_enabled: null
+                      rollover_option: same category
+                      totals:
+                        other_activity: 300
+                        recurring_activity: 0
+                        budgeted: 400
+                        available: null
+                        recurring_remaining: 0
+                        recurring_expected: 0
+                      occurrences:
+                      - in_range: true
+                        start_date: 2025-06-01
+                        end_date: 2025-06-30
+                        other_activity: 125
+                        recurring_activity: 0
+                        budgeted: 400
+                        budgeted_amount: "400.0000"
                         budgeted_currency: usd
-                        notes: Summer vacation savings
+                        notes: null
+                      - in_range: true
+                        start_date: 2025-07-01
+                        end_date: 2025-07-31
+                        other_activity: 175
+                        recurring_activity: 0
+                        budgeted: 400
+                        budgeted_amount: "400.0000"
+                        budgeted_currency: usd
+                        notes: null
                 not aligned:
                   description: Example response for a date range that does not align
                     with monthly budget periods (July 2 to August 27)
@@ -794,59 +943,86 @@ paths:
                     aligned: false
                     categories:
                     - category_id: 315177
+                      is_income: false
+                      exclude_from_budget: false
+                      is_group: false
+                      group_id: null
+                      group_budget_enabled: null
+                      rollover_option: same category
                       totals:
                         other_activity: 156.64
                         recurring_activity: 0
-                        budgeted: 400
-                        available: 243.36
                         recurring_remaining: 0
                         recurring_expected: 0
                     - category_id: 315628
+                      is_income: false
+                      exclude_from_budget: false
+                      is_group: false
+                      group_id: null
+                      group_budget_enabled: null
+                      rollover_option: general pool
                       totals:
                         other_activity: 424.8
                         recurring_activity: 0
-                        budgeted: null
-                        available: null
                         recurring_remaining: 0
                         recurring_expected: 0
                     - category_id: 78
+                      is_income: false
+                      exclude_from_budget: false
+                      is_group: false
+                      group_id: null
+                      group_budget_enabled: null
+                      rollover_option: null
                       totals:
                         other_activity: 0
                         recurring_activity: 0
-                        budgeted: null
-                        available: null
                         recurring_remaining: 0
                         recurring_expected: 0
                     - category_id: 83
+                      is_income: false
+                      exclude_from_budget: false
+                      is_group: false
+                      group_id: null
+                      group_budget_enabled: null
+                      rollover_option: same category
                       totals:
                         other_activity: 0
                         recurring_activity: 0
-                        budgeted: null
-                        available: null
                         recurring_remaining: 1700
                         recurring_expected: 1700
                     - category_id: 88
+                      is_income: true
+                      exclude_from_budget: false
+                      is_group: false
+                      group_id: null
+                      group_budget_enabled: null
                       totals:
                         other_activity: 0
                         recurring_activity: 2501.68
-                        budgeted: null
-                        available: null
                         recurring_remaining: 0
                         recurring_expected: 2501.68
                     - category_id: 86
+                      is_income: false
+                      exclude_from_budget: false
+                      is_group: false
+                      group_id: null
+                      group_budget_enabled: null
+                      rollover_option: null
                       totals:
                         other_activity: 25.69
                         recurring_activity: 0
-                        budgeted: 200
-                        available: 174.31
                         recurring_remaining: 0
                         recurring_expected: 0
                     - category_id: 84
+                      is_income: false
+                      exclude_from_budget: false
+                      is_group: false
+                      group_id: null
+                      group_budget_enabled: null
+                      rollover_option: same category
                       totals:
                         other_activity: 401.12
                         recurring_activity: 4.13
-                        budgeted: 150
-                        available: -255.25
                         recurring_remaining: -4.13
                         recurring_expected: 0
                 summarized totals:
@@ -857,11 +1033,18 @@ paths:
                     aligned: true
                     categories:
                     - category_id: 315177
+                      is_income: false
+                      exclude_from_budget: false
+                      is_group: false
+                      group_id: null
+                      group_budget_enabled: null
+                      rollover_option: same category
                       totals:
                         other_activity: 156.64
                         recurring_activity: 0
                         budgeted: 400
-                        available: 243.36
+                        available: 283.36
+                        rollover_balance: 40
                         recurring_remaining: 0
                         recurring_expected: 0
                       occurrences:
@@ -875,6 +1058,12 @@ paths:
                         budgeted_currency: usd
                         notes: Monthly budget allocation
                     - category_id: 315628
+                      is_income: false
+                      exclude_from_budget: false
+                      is_group: false
+                      group_id: null
+                      group_budget_enabled: null
+                      rollover_option: general pool
                       totals:
                         other_activity: 424.8
                         recurring_activity: 0
@@ -893,6 +1082,12 @@ paths:
                         budgeted_currency: usd
                         notes: Based on previous month's activity
                     - category_id: 315629
+                      is_income: false
+                      exclude_from_budget: false
+                      is_group: false
+                      group_id: null
+                      group_budget_enabled: null
+                      rollover_option: null
                       totals:
                         other_activity: 0
                         recurring_activity: 0
@@ -924,7 +1119,7 @@ paths:
                         uncategorized_count: 3
                         uncategorized_recurring: 0
                 with occurrences:
-                  description: Example response for aligned monthly budget periods
+                  description: Example response for one aligned monthly budget period
                     with occurrences showing individual budget period details for
                     each category
                   summary: Monthly budget summary with occurrences included
@@ -932,11 +1127,18 @@ paths:
                     aligned: true
                     categories:
                     - category_id: 315177
+                      is_income: false
+                      exclude_from_budget: false
+                      is_group: false
+                      group_id: null
+                      group_budget_enabled: null
+                      rollover_option: same category
                       totals:
                         other_activity: 156.64
                         recurring_activity: 0
                         budgeted: 500
-                        available: 343.36
+                        available: 418.36
+                        rollover_balance: 75
                         recurring_remaining: 0
                         recurring_expected: 0
                       occurrences:
@@ -949,16 +1151,13 @@ paths:
                         budgeted_amount: "500.0000"
                         budgeted_currency: usd
                         notes: Monthly budget allocation
-                      - in_range: true
-                        start_date: 2025-08-01
-                        end_date: 2025-08-31
-                        other_activity: 0
-                        recurring_activity: 0
-                        budgeted: 500
-                        budgeted_amount: "500.0000"
-                        budgeted_currency: usd
-                        notes: Adjusted for seasonal spending
                     - category_id: 315628
+                      is_income: false
+                      exclude_from_budget: false
+                      is_group: false
+                      group_id: null
+                      group_budget_enabled: null
+                      rollover_option: general pool
                       totals:
                         other_activity: 424.8
                         recurring_activity: 0
@@ -976,16 +1175,13 @@ paths:
                         budgeted_amount: "200.0000"
                         budgeted_currency: usd
                         notes: Based on previous month's activity
-                      - in_range: true
-                        start_date: 2025-08-01
-                        end_date: 2025-08-31
-                        other_activity: 0
-                        recurring_activity: 0
-                        budgeted: 200
-                        budgeted_amount: "200.0000"
-                        budgeted_currency: usd
-                        notes: Emergency fund contribution
                     - category_id: 86
+                      is_income: false
+                      exclude_from_budget: false
+                      is_group: false
+                      group_id: null
+                      group_budget_enabled: null
+                      rollover_option: null
                       totals:
                         other_activity: 25.69
                         recurring_activity: 0
@@ -1003,15 +1199,6 @@ paths:
                         budgeted_amount: "200.0000"
                         budgeted_currency: usd
                         notes: Holiday spending budget
-                      - in_range: true
-                        start_date: 2025-08-01
-                        end_date: 2025-08-31
-                        other_activity: 0
-                        recurring_activity: 0
-                        budgeted: 200
-                        budgeted_amount: "200.0000"
-                        budgeted_currency: usd
-                        notes: Summer vacation savings
                 with past occurrences:
                   description: "Example response for aligned monthly budget periods\
                     \ with include_past_budget_dates=true, showing 3 past occurrences\
@@ -1021,11 +1208,18 @@ paths:
                     aligned: true
                     categories:
                     - category_id: 315177
+                      is_income: false
+                      exclude_from_budget: false
+                      is_group: false
+                      group_id: null
+                      group_budget_enabled: null
+                      rollover_option: same category
                       totals:
                         other_activity: 156.64
                         recurring_activity: 0
                         budgeted: 500
-                        available: 343.36
+                        available: 418.36
+                        rollover_balance: 75
                         recurring_remaining: 0
                         recurring_expected: 0
                       occurrences:
@@ -1092,6 +1286,12 @@ paths:
                         to_base: 80.0
                     categories:
                     - category_id: 315177
+                      is_income: false
+                      exclude_from_budget: false
+                      is_group: false
+                      group_id: null
+                      group_budget_enabled: null
+                      rollover_option: general pool
                       totals:
                         other_activity: 156.64
                         recurring_activity: 0
@@ -6531,7 +6731,8 @@ paths:
         You may submit complete transaction objects from the response returned by a `GET /transactions` in the request body for each transaction, however only certain properties can be updated using this API. The following system set properties are accepted in the request body, but their values will be ignored: `id`, `to_base`, `is_pending`, `created_at`, `updated_at`, `source`, and `plaid_metadata`.<br><br>
         Transactions that have been previously split or grouped may not be modified by this endpoint. Therefore the `is_split_parent`, `split_parent_id`, `is_group_parent`, `group_parent_id`, and `children` properties are also ignored when provided in the request body.<br><br>
         Each transaction in the array **must** include an `id` property to identify which transaction to update, along with at least one other property to be updated. For example, a transaction object that contains only an `id` and `category_id` property is valid.<br><br>
-        The request can include between 1 and 500 transactions to update in a single call.
+        The request can include between 1 and 500 transactions to update in a single call.<br><br>
+        **Rules and review status.** After the update is saved, any of the account's rules that are set to run on update are evaluated against each updated transaction in the request. A matching rule can change the category, payee, notes, tags or review status, or split or delete the transaction, and its changes are applied after, and can override, the values in your request, including `status`. The response reflects the final state. This endpoint does not create rules, and it does not apply the `auto_review_transaction_on_update` or `auto_create_category_rules` preferences. Omitting `status` leaves it unchanged unless a rule changes it. There is currently no request option to skip or create rules, and this endpoint takes no query parameters.
       operationId: updateTransactions
       requestBody:
         content:
@@ -7245,7 +7446,8 @@ paths:
         Modifies the properties of an existing transaction.<br><br>
         You may submit the response from a `GET /transactions/{id}` as the request body, however only certain properties can be updated using this API. The following system set properties are accepted in the request body but their values will be ignored: `id`, `to_base`, `is_pending`, `created_at`, `updated_at`, `source`, and `plaid_metadata`.<br><br>
         Transactions that have been previously split or grouped may not be modified by this endpoint. Therefore the `is_split_parent`, `split_parent_id`, `is_group_parent`, `group_parent_id`, and `children` properties are also ignored when provided in the request body.<br><br>
-        It is also possible to provide only the properties to be updated in the request body, as long as the request includes at least one of the properties that is not listed above. For example a request body that contains only an `category_id` attribute is valid.
+        It is also possible to provide only the properties to be updated in the request body, as long as the request includes at least one of the properties that is not listed above. For example a request body that contains only an `category_id` attribute is valid.<br><br>
+        **Rules and review status.** After the update is saved, any of the account's rules that are set to run on update are evaluated against the updated transaction. A matching rule can change the category, payee, notes, tags or review status, or split or delete the transaction, and its changes are applied after, and can override, the values in your request, including `status`. The response reflects the final state. This endpoint does not create rules, and it does not apply the `auto_review_transaction_on_update` or `auto_create_category_rules` preferences. Omitting `status` leaves it unchanged unless a rule changes it. There is currently no request option to skip or create rules. The only query parameter is `update_balance`.
       operationId: updateTransaction
       parameters:
       - description: ID of the transaction to update
@@ -10322,6 +10524,15 @@ components:
           maxLength: 45
           minLength: 1
           type: string
+        balance:
+          $ref: "#/components/schemas/createCryptoManualRequestObject_balance"
+        symbol:
+          description: Cryptocurrency symbol to track. Must match the `symbol` of
+            one of the supported cryptocurrencies returned by `GET /cryptocurrencies`.
+          example: btc
+          maxLength: 25
+          minLength: 1
+          type: string
         display_name:
           description: "Display name for the manual crypto asset. If omitted or `null`,\
             \ clients may derive one from `institution_name` + `name`."
@@ -10337,15 +10548,6 @@ components:
           maxLength: 50
           minLength: 1
           nullable: true
-          type: string
-        balance:
-          $ref: "#/components/schemas/createCryptoManualRequestObject_balance"
-        symbol:
-          description: Cryptocurrency symbol to track. Must match the `symbol` of
-            one of the supported cryptocurrencies returned by `GET /cryptocurrencies`.
-          example: btc
-          maxLength: 25
-          minLength: 1
           type: string
       required:
       - balance
@@ -10449,9 +10651,9 @@ components:
         type: ""
         created_by_name: created_by_name
         institution_name: institution_name
+        exclude_from_transactions: false
         custom_metadata:
           key: ""
-        exclude_from_transactions: false
         to_base: 6.027456183070403
         balance: balance
         updated_at: 2000-01-23T04:56:07.000+00:00
@@ -10531,11 +10733,6 @@ components:
           minLength: 0
           nullable: true
           type: string
-        custom_metadata:
-          additionalProperties: true
-          description: User defined JSON data that can be set or cleared via the API
-          nullable: true
-          type: object
         exclude_from_transactions:
           default: false
           description: "If true, this account will not show up as an option for assignment\
@@ -10553,6 +10750,11 @@ components:
             format
           format: date-time
           type: string
+        custom_metadata:
+          additionalProperties: true
+          description: User defined JSON data that can be set or cleared via the API
+          nullable: true
+          type: object
       required:
       - balance
       - balance_as_of
@@ -10582,6 +10784,12 @@ components:
           maxLength: 45
           minLength: 1
           type: string
+        type:
+          allOf:
+          - $ref: "#/components/schemas/accountTypeEnum"
+          description: The type of manual account
+        balance:
+          $ref: "#/components/schemas/createManualAccountRequestObject_balance"
         institution_name:
           description: "Name of the institution holding the manual account. If omitted\
             \ or `null`, no institution name is set."
@@ -10597,10 +10805,6 @@ components:
           example: Savings
           nullable: true
           type: string
-        type:
-          allOf:
-          - $ref: "#/components/schemas/accountTypeEnum"
-          description: The type of manual account
         subtype:
           description: "Manual account subtype. If omitted or `null`, no subtype is\
             \ set. Examples include retirement, checking, savings, and prepaid credit\
@@ -10610,8 +10814,6 @@ components:
           minLength: 1
           nullable: true
           type: string
-        balance:
-          $ref: "#/components/schemas/createManualAccountRequestObject_balance"
         balance_as_of:
           description: Date/time the balance of the manual account was last updated
             in ISO 8601 extended format
@@ -11299,16 +11501,11 @@ components:
       required:
       - balance_history
       type: object
-    balanceHistoryUpdateItemObject:
+    balanceHistoryUpdateItemRequestObject:
       additionalProperties: false
       description: |
         A single monthly balance entry to upsert. Request bodies use this shape. Responses return `type: historical` entries instead.
       properties:
-        id:
-          description: System-defined balance history entry id. Ignored if set.
-          format: int32
-          type: integer
-          x-updatable: false
         month:
           description: |
             Calendar month to upsert, in YYYY-MM format. Must be a past month. The current month cannot be written through PUT endpoints.
@@ -11316,7 +11513,12 @@ components:
           pattern: "^\\d{4}-(0[1-9]|1[0-2])$"
           type: string
         balance:
-          $ref: "#/components/schemas/balanceHistoryUpdateItemObject_balance"
+          $ref: "#/components/schemas/balanceHistoryUpdateItemRequestObject_balance"
+        id:
+          description: System-defined balance history entry id. Ignored if set.
+          format: int32
+          type: integer
+          x-updatable: false
         symbol:
           description: |
             Optional for crypto balances. If set, it must match the account's symbol. Tolerated for deleted-account balances. Do not provide this for manual or Plaid balances. On the synced crypto path endpoint, if provided it must match the `symbol` path parameter.
@@ -11356,7 +11558,7 @@ components:
           description: |
             One or more monthly balance history entries to upsert. Each entry uses `month` (YYYY-MM) and `balance`. Do not include response-only fields such as `type`. PUT responses return only the `type: historical` entries modified by the request.
           items:
-            $ref: "#/components/schemas/balanceHistoryUpdateItemObject"
+            $ref: "#/components/schemas/balanceHistoryUpdateItemRequestObject"
           minItems: 1
           type: array
       required:
@@ -12556,7 +12758,7 @@ components:
           description: |
             Status of the transaction, may be one of:
             - `reviewed`: User has reviewed the transaction, or it was automatically marked as reviewed due to reviewed recurring_item logic
-            - `unreviewed`: User has not reviewed the transaction and it does not match any reviewed recurring_items.
+            - `unreviewed`: User has not reviewed the transaction and it does not match any reviewed recurring_items. A rule that runs on update can override the supplied value. See the descriptions for [PUT /transactions/{id}](#tag/transactions/PUT/transactions/{id}) and [PUT /transactions](#tag/transactions-(bulk)/PUT/transactions).
           enum:
           - reviewed
           - unreviewed
@@ -13040,139 +13242,6 @@ components:
           type: string
       title: transaction attachment object
       type: object
-    budgetObject:
-      additionalProperties: false
-      description: "A budget object represents a budgeted amount for a specific category\
-        \ and budget period. Each budget entry is tied to a specific time period defined\
-        \ by its `start_date`. The budget object includes information about the budget\
-        \ amount, currency, period settings, and how future periods will be automatically\
-        \ calculated."
-      properties:
-        id:
-          description: System-created unique identifier for the budget entry.
-          format: int64
-          type: integer
-        category_id:
-          description: The ID of the category this budget applies to.
-          format: int32
-          type: integer
-        amount:
-          description: The budgeted amount for this period.
-          format: double
-          type: number
-        currency:
-          allOf:
-          - $ref: "#/components/schemas/currencyEnum"
-          description: The currency of the budgeted amount in ISO 4217 format.
-        start_date:
-          description: The start date of the budget period in ISO 8601 format (YYYY-MM-DD).
-            This represents the beginning of the period for which this budget applies.
-          format: date
-          type: string
-        next_start_date:
-          description: "The calculated start date of the next budget period based\
-            \ on the category's period settings (granularity, quantity, and anchor_date).\
-            \ This is useful for determining when the next budget period begins."
-          format: date
-          readOnly: true
-          type: string
-        notes:
-          description: Optional notes associated with this budget period.
-          nullable: true
-          type: string
-        auto_budget_type:
-          description: The budget preset type that determines how future periods will
-            be automatically calculated. `nothing` means no automatic calculation
-            (budgets must be set manually for each period). `fixed` uses a fixed amount
-            for all future periods. `spend` uses the previous period's spending amount.
-            `budget` uses the previous period's budgeted amount.
-          enum:
-          - nothing
-          - fixed
-          - spend
-          - budget
-          readOnly: true
-          type: string
-        auto_budget_amount:
-          description: "If `auto_budget_type` is `fixed`, this is the fixed amount\
-            \ that will be used for future periods."
-          format: double
-          nullable: true
-          readOnly: true
-          type: number
-        auto_budget_currency:
-          allOf:
-          - $ref: "#/components/schemas/currencyEnum"
-          description: "If `auto_budget_type` is `fixed`, this is the currency of\
-            \ the fixed amount."
-          nullable: true
-          readOnly: true
-        rollover_option:
-          description: The rollover setting for this category. `same category` means
-            unspent funds roll over to the next period for this category. `available
-            funds` means unspent funds are added to the available funds pool. `null`
-            means rollover is disabled.
-          enum:
-          - same category
-          - available funds
-          nullable: true
-          readOnly: true
-          type: string
-        granularity:
-          description: "The granularity of the budget period (e.g., monthly, weekly,\
-            \ twice a month). This is determined by the category's custom budget settings\
-            \ or the account's default budget period settings."
-          enum:
-          - month
-          - week
-          - twice a month
-          readOnly: true
-          type: string
-        quantity:
-          description: "The quantity of granularity units that make up each budget\
-            \ period. For example, if granularity is `week` and quantity is `2`, each\
-            \ budget period is 2 weeks."
-          format: int32
-          readOnly: true
-          type: integer
-        is_group:
-          description: "Whether the category is a category group. Category groups\
-            \ can have their own budgets that apply to all subcategories, or subcategories\
-            \ can have individual budgets."
-          readOnly: true
-          type: boolean
-        group_id:
-          description: "If this budget is for a subcategory, this is the ID of the\
-            \ parent category group. `null` if this is not a subcategory."
-          format: int32
-          nullable: true
-          readOnly: true
-          type: integer
-        created_at:
-          description: The date and time when this budget entry was created (in ISO
-            8601 extended format).
-          format: date-time
-          type: string
-        updated_at:
-          description: The date and time when this budget entry was last updated (in
-            ISO 8601 extended format).
-          format: date-time
-          type: string
-      required:
-      - amount
-      - auto_budget_type
-      - category_id
-      - created_at
-      - currency
-      - granularity
-      - id
-      - is_group
-      - next_start_date
-      - quantity
-      - start_date
-      - updated_at
-      title: budget object
-      type: object
     upsertBudgetRequestObject:
       additionalProperties: false
       properties:
@@ -13565,7 +13634,8 @@ components:
         auto_create_category_rules:
           default: true
           description: "If `true`, category rules are created automatically when categorizing\
-            \ transactions."
+            \ transactions. This setting is applied by the Lunch Money apps. Updating\
+            \ a transaction's category through the API does not create a rule."
           type: boolean
         auto_create_suggested_transaction_rules:
           default: true
@@ -13644,7 +13714,9 @@ components:
         auto_review_transaction_on_update:
           default: true
           description: "If `true`, transactions are marked as reviewed when their\
-            \ date, category, payee, amount, account, or notes are changed."
+            \ date, category, payee, amount, account, or notes are changed. This setting\
+            \ is applied by the Lunch Money apps. It is not applied to changes made\
+            \ through the API."
           type: boolean
         auto_review_transaction_on_creation:
           default: true
@@ -13822,15 +13894,15 @@ components:
       description: Budget summary for the requested range
       example:
         rollover_pool:
-          budgeted_to_base: 1.1730742509559433
+          budgeted_to_base: 5.025004791520295
           all_adjustments:
           - date: 2000-01-23
-            to_base: 4.965218492984954
+            to_base: 9.965781217890562
             amount: amount
             in_range: true
             currency: ""
           - date: 2000-01-23
-            to_base: 4.965218492984954
+            to_base: 9.965781217890562
             amount: amount
             in_range: true
             currency: ""
@@ -13840,73 +13912,87 @@ components:
           - end_date: 2000-01-23
             budgeted_currency: ""
             notes: notes
-            recurring_activity: 3.616076749251911
+            recurring_activity: 4.145608029883936
             budgeted_amount: budgeted_amount
             in_range: true
-            other_activity: 9.301444243932576
+            other_activity: 2.027123023002322
             start_date: 2000-01-23
-            budgeted: 2.027123023002322
+            budgeted: 7.386281948385884
           - end_date: 2000-01-23
             budgeted_currency: ""
             notes: notes
-            recurring_activity: 3.616076749251911
+            recurring_activity: 4.145608029883936
             budgeted_amount: budgeted_amount
             in_range: true
-            other_activity: 9.301444243932576
+            other_activity: 2.027123023002322
             start_date: 2000-01-23
-            budgeted: 2.027123023002322
+            budgeted: 7.386281948385884
+          exclude_from_budget: true
           category_id: 0
+          group_id: 6
           totals:
-            recurring_expected: 7.061401241503109
-            recurring_activity: 1.4658129805029452
-            recurring_remaining: 2.3021358869347655
-            available: 5.637376656633329
-            other_activity: 6.027456183070403
-            budgeted: 5.962133916683182
+            recurring_expected: 3.616076749251911
+            rollover_balance: 7.061401241503109
+            recurring_activity: 5.962133916683182
+            recurring_remaining: 9.301444243932576
+            available: 2.3021358869347655
+            other_activity: 1.4658129805029452
+            budgeted: 5.637376656633329
+          is_income: true
+          group_budget_enabled: true
+          is_group: true
+          rollover_option: same category
         - occurrences:
           - end_date: 2000-01-23
             budgeted_currency: ""
             notes: notes
-            recurring_activity: 3.616076749251911
+            recurring_activity: 4.145608029883936
             budgeted_amount: budgeted_amount
             in_range: true
-            other_activity: 9.301444243932576
+            other_activity: 2.027123023002322
             start_date: 2000-01-23
-            budgeted: 2.027123023002322
+            budgeted: 7.386281948385884
           - end_date: 2000-01-23
             budgeted_currency: ""
             notes: notes
-            recurring_activity: 3.616076749251911
+            recurring_activity: 4.145608029883936
             budgeted_amount: budgeted_amount
             in_range: true
-            other_activity: 9.301444243932576
+            other_activity: 2.027123023002322
             start_date: 2000-01-23
-            budgeted: 2.027123023002322
+            budgeted: 7.386281948385884
+          exclude_from_budget: true
           category_id: 0
+          group_id: 6
           totals:
-            recurring_expected: 7.061401241503109
-            recurring_activity: 1.4658129805029452
-            recurring_remaining: 2.3021358869347655
-            available: 5.637376656633329
-            other_activity: 6.027456183070403
-            budgeted: 5.962133916683182
+            recurring_expected: 3.616076749251911
+            rollover_balance: 7.061401241503109
+            recurring_activity: 5.962133916683182
+            recurring_remaining: 9.301444243932576
+            available: 2.3021358869347655
+            other_activity: 1.4658129805029452
+            budgeted: 5.637376656633329
+          is_income: true
+          group_budget_enabled: true
+          is_group: true
+          rollover_option: same category
         totals:
           outflow:
-            recurring_expected: 1.0246457001441578
-            recurring_activity: 7.386281948385884
-            recurring_remaining: 1.2315135367772556
-            other_activity: 4.145608029883936
-            uncategorized: 1.4894159098541704
-            uncategorized_recurring: 7.457744773683766
-            uncategorized_count: 6
+            recurring_expected: 6.84685269835264
+            recurring_activity: 1.0246457001441578
+            recurring_remaining: 1.4894159098541704
+            other_activity: 1.2315135367772556
+            uncategorized: 7.457744773683766
+            uncategorized_recurring: 4.965218492984954
+            uncategorized_count: 1
           inflow:
-            recurring_expected: 1.0246457001441578
-            recurring_activity: 7.386281948385884
-            recurring_remaining: 1.2315135367772556
-            other_activity: 4.145608029883936
-            uncategorized: 1.4894159098541704
-            uncategorized_recurring: 7.457744773683766
-            uncategorized_count: 6
+            recurring_expected: 6.84685269835264
+            recurring_activity: 1.0246457001441578
+            recurring_remaining: 1.4894159098541704
+            other_activity: 1.2315135367772556
+            uncategorized: 7.457744773683766
+            uncategorized_recurring: 4.965218492984954
+            uncategorized_count: 1
       properties:
         aligned:
           description: "`true` if start_date and end_date are aligned with the user's\
@@ -13939,21 +14025,21 @@ components:
         is returned when the query parameter `include_totals` is set to `true`.
       example:
         outflow:
-          recurring_expected: 1.0246457001441578
-          recurring_activity: 7.386281948385884
-          recurring_remaining: 1.2315135367772556
-          other_activity: 4.145608029883936
-          uncategorized: 1.4894159098541704
-          uncategorized_recurring: 7.457744773683766
-          uncategorized_count: 6
+          recurring_expected: 6.84685269835264
+          recurring_activity: 1.0246457001441578
+          recurring_remaining: 1.4894159098541704
+          other_activity: 1.2315135367772556
+          uncategorized: 7.457744773683766
+          uncategorized_recurring: 4.965218492984954
+          uncategorized_count: 1
         inflow:
-          recurring_expected: 1.0246457001441578
-          recurring_activity: 7.386281948385884
-          recurring_remaining: 1.2315135367772556
-          other_activity: 4.145608029883936
-          uncategorized: 1.4894159098541704
-          uncategorized_recurring: 7.457744773683766
-          uncategorized_count: 6
+          recurring_expected: 6.84685269835264
+          recurring_activity: 1.0246457001441578
+          recurring_remaining: 1.4894159098541704
+          other_activity: 1.2315135367772556
+          uncategorized: 7.457744773683766
+          uncategorized_recurring: 4.965218492984954
+          uncategorized_count: 1
       properties:
         inflow:
           $ref: "#/components/schemas/summaryTotalsBreakdownObject"
@@ -13963,13 +14049,13 @@ components:
     summaryTotalsBreakdownObject:
       additionalProperties: false
       example:
-        recurring_expected: 1.0246457001441578
-        recurring_activity: 7.386281948385884
-        recurring_remaining: 1.2315135367772556
-        other_activity: 4.145608029883936
-        uncategorized: 1.4894159098541704
-        uncategorized_recurring: 7.457744773683766
-        uncategorized_count: 6
+        recurring_expected: 6.84685269835264
+        recurring_activity: 1.0246457001441578
+        recurring_remaining: 1.4894159098541704
+        other_activity: 1.2315135367772556
+        uncategorized: 7.457744773683766
+        uncategorized_recurring: 4.965218492984954
+        uncategorized_count: 1
       properties:
         other_activity:
           description: "Total amount, in the user's default currency, of non-recurring\
@@ -14008,33 +14094,88 @@ components:
         - end_date: 2000-01-23
           budgeted_currency: ""
           notes: notes
-          recurring_activity: 3.616076749251911
+          recurring_activity: 4.145608029883936
           budgeted_amount: budgeted_amount
           in_range: true
-          other_activity: 9.301444243932576
+          other_activity: 2.027123023002322
           start_date: 2000-01-23
-          budgeted: 2.027123023002322
+          budgeted: 7.386281948385884
         - end_date: 2000-01-23
           budgeted_currency: ""
           notes: notes
-          recurring_activity: 3.616076749251911
+          recurring_activity: 4.145608029883936
           budgeted_amount: budgeted_amount
           in_range: true
-          other_activity: 9.301444243932576
+          other_activity: 2.027123023002322
           start_date: 2000-01-23
-          budgeted: 2.027123023002322
+          budgeted: 7.386281948385884
+        exclude_from_budget: true
         category_id: 0
+        group_id: 6
         totals:
-          recurring_expected: 7.061401241503109
-          recurring_activity: 1.4658129805029452
-          recurring_remaining: 2.3021358869347655
-          available: 5.637376656633329
-          other_activity: 6.027456183070403
-          budgeted: 5.962133916683182
+          recurring_expected: 3.616076749251911
+          rollover_balance: 7.061401241503109
+          recurring_activity: 5.962133916683182
+          recurring_remaining: 9.301444243932576
+          available: 2.3021358869347655
+          other_activity: 1.4658129805029452
+          budgeted: 5.637376656633329
+        is_income: true
+        group_budget_enabled: true
+        is_group: true
+        rollover_option: same category
       properties:
         category_id:
           description: ID of the category associated with the totals.
           type: integer
+        is_income:
+          description: "Whether this is an income category or a subcategory of an\
+            \ income group. Income rollover uses the account-wide `budget_rollover_left_to_budget`\
+            \ setting, so `rollover_option` and `totals.rollover_balance` are omitted\
+            \ when this is `true`."
+          type: boolean
+        exclude_from_budget:
+          description: "Whether this category has Exclude from Budgets enabled. Categories\
+            \ for which this is `true` are shown only when [`include_exclude_from_budgets`](#tag/summary/GET/summary)\
+            \ is `true`, and their `rollover_option` and `totals.rollover_balance`\
+            \ are omitted."
+          type: boolean
+        is_group:
+          description: Whether this category is a category group.
+          type: boolean
+        group_id:
+          description: "For a subcategory, the ID of its [category group](#tag/categories).\
+            \ This is `null` for a category group and for a category that is not in\
+            \ a group."
+          nullable: true
+          type: integer
+        group_budget_enabled:
+          description: How a category group is budgeted. `true` means the group is
+            budgeted as a group (the default). `false` means it is budgeted through
+            its subcategories. This is `null` for categories that are not part of
+            a group.<p> This applies to income and expense groups and describes budgeting
+            only when `exclude_from_budget` is `false`.
+          nullable: true
+          type: boolean
+        rollover_option:
+          description: "The rollover setting for this category's budget. `same category`\
+            \ carries unspent funds into the category's next budget period. `general\
+            \ pool` adds them to the general rollover pool, returned as `rollover_pool`\
+            \ when `include_rollover_pool` is `true`. `null` means rollover is turned\
+            \ off for this category.<p> For a group budgeted as a group (`group_budget_enabled`\
+            \ is `true`), use the group's value; its subcategories omit this property.\
+            \ For a group budgeted through its subcategories (`group_budget_enabled`\
+            \ is `false`), use each subcategory's value; the group omits this property.<p>\
+            \ This property is also omitted for income categories, whose rollover\
+            \ uses `budget_rollover_left_to_budget` from [GET /budgets/settings](#tag/budgets/GET/budgets/settings),\
+            \ and for categories with `exclude_from_budget` set to `true`.<p> For\
+            \ an aligned response covering a single budget period, `totals.rollover_balance`\
+            \ describes any same-category rollover balance carried into the period."
+          enum:
+          - same category
+          - general pool
+          nullable: true
+          type: string
         totals:
           $ref: "#/components/schemas/summaryCategoryTotalsObject"
         occurrences:
@@ -14049,6 +14190,11 @@ components:
           type: array
       required:
       - category_id
+      - exclude_from_budget
+      - group_budget_enabled
+      - group_id
+      - is_group
+      - is_income
       - totals
       type: object
     summaryRolloverPoolAdjustmentObject:
@@ -14057,7 +14203,7 @@ components:
         of the adjustment.
       example:
         date: 2000-01-23
-        to_base: 4.965218492984954
+        to_base: 9.965781217890562
         amount: amount
         in_range: true
         currency: ""
@@ -14094,12 +14240,13 @@ components:
       description: Total activity for the given category within the given date range
         when it is aligned with the budget period setting.
       example:
-        recurring_expected: 7.061401241503109
-        recurring_activity: 1.4658129805029452
-        recurring_remaining: 2.3021358869347655
-        available: 5.637376656633329
-        other_activity: 6.027456183070403
-        budgeted: 5.962133916683182
+        recurring_expected: 3.616076749251911
+        rollover_balance: 7.061401241503109
+        recurring_activity: 5.962133916683182
+        recurring_remaining: 9.301444243932576
+        available: 2.3021358869347655
+        other_activity: 1.4658129805029452
+        budgeted: 5.637376656633329
       properties:
         other_activity:
           description: "Total non-recurring activity, in the user's default currency,\
@@ -14113,15 +14260,37 @@ components:
           type: number
         budgeted:
           description: "Total budgeted amount, in the user's default currency, for\
-            \ the category within the given date range or null if the category is\
-            \ not budgeted. This property will not be present in a non-aligned response."
+            \ the category within the given date range or `null` if the category is\
+            \ not budgeted. This property is omitted from a non-aligned response.<p>\
+            \ For a category group, this is the group's budget when one is set. Otherwise,\
+            \ it is the sum of its subcategories' budgets. When the group has a budget,\
+            \ its subcategories' budgets are not added to it."
           nullable: true
           type: number
         available:
-          description: "Total amount of funds available, in the user's default currency,\
-            \ for the category within the given date range. This property will not\
-            \ be present in a non-aligned response."
+          description: |-
+            Total amount of funds available, in the user's default currency, for the category within the given date range. This property is omitted from a non-aligned response.
+
+            When rollover applies to a category, `available` is `null` for an aligned range covering several budget periods because the range has no single amount available. Request one budget period to get the amount available at its end.
+
+            How this value is calculated depends on whether the category belongs to a group and how rollover is configured:
+
+            - **Category group budgeted as a group:** The group's budget, plus any rolled-over funds, minus activity for the group and all its subcategories.
+            - **Subcategory of a group budgeted as a group:** Its own budget (zero when `budgeted` is `null`) minus its own activity. It does not include rolled-over funds and can be negative while the group still has funds; use the group's `available` to see what remains.
+            - **Category group budgeted through its subcategories:** The sum of its subcategories' `available` values. For an aligned range covering several budget periods, this is `null` when any subcategory's `available` is `null`.
+            - **Category not in a group or subcategory of a group budgeted through its subcategories:** Its budget minus its activity. When `rollover_option` is `same category`, it also includes funds carried from prior periods. For `general pool` rollover and for income categories, carried funds are returned in `rollover_pool` instead of `available`.
           nullable: true
+          type: number
+        rollover_balance:
+          description: |-
+            The amount, in the user's default currency, that this category carries into the budget period covered by the request. `available` equals this value plus `budgeted` (treat `null` as zero) minus the category's activity for the request. This property is returned only for an aligned response that covers a single budget period.
+
+            Whether this property is returned, and what it includes, depends on the category's grouping and rollover settings:
+
+            - **Category group budgeted as a group:** When `rollover_option` is `same category`, `rollover_balance` is one balance for the whole group, including all subcategory activity.
+            - **Subcategory of a group budgeted as a group:** This property is omitted because the group carries one balance for the whole group.
+            - **Category group budgeted through its subcategories:** `rollover_balance` is returned when at least one subcategory uses `same category` rollover. It is the sum of the `totals.rollover_balance` values for those subcategories. The group continues to omit `rollover_option`.
+            - **Category not in a group or subcategory of a group budgeted through its subcategories:** `rollover_balance` is present only when `rollover_option` is `same category`. For categories with a `general pool` rollover, see `rollover_pool` for the amount of funds in the pool (requires `include_rollover_pool=true`).
           type: number
         recurring_remaining:
           description: "Total expected recurring activity, in the user's default currency,\
@@ -14144,12 +14313,12 @@ components:
         end_date: 2000-01-23
         budgeted_currency: ""
         notes: notes
-        recurring_activity: 3.616076749251911
+        recurring_activity: 4.145608029883936
         budgeted_amount: budgeted_amount
         in_range: true
-        other_activity: 9.301444243932576
+        other_activity: 2.027123023002322
         start_date: 2000-01-23
-        budgeted: 2.027123023002322
+        budgeted: 7.386281948385884
       properties:
         in_range:
           description: "`true` if this occurrence is within the given date range,\
@@ -14235,15 +14404,15 @@ components:
       description: Summary of the current rollover pool balance and all previous adjustments.<br>
         Only present if the `include_rollover_pool` query parameter is set to `true`.
       example:
-        budgeted_to_base: 1.1730742509559433
+        budgeted_to_base: 5.025004791520295
         all_adjustments:
         - date: 2000-01-23
-          to_base: 4.965218492984954
+          to_base: 9.965781217890562
           amount: amount
           in_range: true
           currency: ""
         - date: 2000-01-23
-          to_base: 4.965218492984954
+          to_base: 9.965781217890562
           amount: amount
           in_range: true
           currency: ""
@@ -14617,9 +14786,9 @@ components:
           type: ""
           created_by_name: created_by_name
           institution_name: institution_name
+          exclude_from_transactions: false
           custom_metadata:
             key: ""
-          exclude_from_transactions: false
           to_base: 6.027456183070403
           balance: balance
           updated_at: 2000-01-23T04:56:07.000+00:00
@@ -14636,9 +14805,9 @@ components:
           type: ""
           created_by_name: created_by_name
           institution_name: institution_name
+          exclude_from_transactions: false
           custom_metadata:
             key: ""
-          exclude_from_transactions: false
           to_base: 6.027456183070403
           balance: balance
           updated_at: 2000-01-23T04:56:07.000+00:00
@@ -15649,7 +15818,7 @@ components:
       - $ref: "#/components/schemas/balanceHistorySourceCryptoManual"
       - $ref: "#/components/schemas/balanceHistorySourceCryptoSynced"
       - $ref: "#/components/schemas/balanceHistorySourceDeleted"
-    balanceHistoryUpdateItemObject_balance:
+    balanceHistoryUpdateItemRequestObject_balance:
       description: "Numeric value of the historical balance, up to four decimal places,\
         \ as a number or string. For manual and Plaid accounts this is in the account\
         \ currency. For crypto and deleted accounts this is in the user's primary\
