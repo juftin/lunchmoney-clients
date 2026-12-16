@@ -271,6 +271,4 @@ setup.cfg
 setup.py
 test-requirements.txt
 test/__init__.py
-test/test_balance_history_update_item_request_object.py
-test/test_balance_history_update_item_request_object_balance.py
 tox.ini
