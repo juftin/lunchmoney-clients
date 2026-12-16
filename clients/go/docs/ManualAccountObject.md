@@ -17,11 +17,11 @@ Name | Type | Description | Notes
 **Status** | **string** | The status of the account | 
 **ClosedOn** | **NullableString** | The date this account was closed in YYYY-MM-DD format. Will be null if the account has not been marked as closed. | 
 **ExternalId** | **NullableString** | An optional external_id that may be set or updated via the API | 
-**CustomMetadata** | Pointer to **map[string]interface{}** | User defined JSON data that can be set or cleared via the API | [optional] 
 **ExcludeFromTransactions** | **bool** | If true, this account will not show up as an option for assignment when creating transactions manually | [default to false]
 **CreatedByName** | **string** | The name of the user who created the account | 
 **CreatedAt** | **time.Time** | Date/time the account was created in ISO 8601 extended format | 
 **UpdatedAt** | **time.Time** | Date/time the account was last updated in ISO 8601 extended format | 
+**CustomMetadata** | Pointer to **map[string]interface{}** | User defined JSON data that can be set or cleared via the API | [optional] 
 
 ## Methods
 
@@ -362,41 +362,6 @@ SetExternalId sets ExternalId field to given value.
 `func (o *ManualAccountObject) UnsetExternalId()`
 
 UnsetExternalId ensures that no value is present for ExternalId, not even an explicit nil
-### GetCustomMetadata
-
-`func (o *ManualAccountObject) GetCustomMetadata() map[string]interface{}`
-
-GetCustomMetadata returns the CustomMetadata field if non-nil, zero value otherwise.
-
-### GetCustomMetadataOk
-
-`func (o *ManualAccountObject) GetCustomMetadataOk() (*map[string]interface{}, bool)`
-
-GetCustomMetadataOk returns a tuple with the CustomMetadata field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetCustomMetadata
-
-`func (o *ManualAccountObject) SetCustomMetadata(v map[string]interface{})`
-
-SetCustomMetadata sets CustomMetadata field to given value.
-
-### HasCustomMetadata
-
-`func (o *ManualAccountObject) HasCustomMetadata() bool`
-
-HasCustomMetadata returns a boolean if a field has been set.
-
-### SetCustomMetadataNil
-
-`func (o *ManualAccountObject) SetCustomMetadataNil(b bool)`
-
- SetCustomMetadataNil sets the value for CustomMetadata to be an explicit nil
-
-### UnsetCustomMetadata
-`func (o *ManualAccountObject) UnsetCustomMetadata()`
-
-UnsetCustomMetadata ensures that no value is present for CustomMetadata, not even an explicit nil
 ### GetExcludeFromTransactions
 
 `func (o *ManualAccountObject) GetExcludeFromTransactions() bool`
@@ -477,6 +442,41 @@ and a boolean to check if the value has been set.
 SetUpdatedAt sets UpdatedAt field to given value.
 
 
+### GetCustomMetadata
+
+`func (o *ManualAccountObject) GetCustomMetadata() map[string]interface{}`
+
+GetCustomMetadata returns the CustomMetadata field if non-nil, zero value otherwise.
+
+### GetCustomMetadataOk
+
+`func (o *ManualAccountObject) GetCustomMetadataOk() (*map[string]interface{}, bool)`
+
+GetCustomMetadataOk returns a tuple with the CustomMetadata field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCustomMetadata
+
+`func (o *ManualAccountObject) SetCustomMetadata(v map[string]interface{})`
+
+SetCustomMetadata sets CustomMetadata field to given value.
+
+### HasCustomMetadata
+
+`func (o *ManualAccountObject) HasCustomMetadata() bool`
+
+HasCustomMetadata returns a boolean if a field has been set.
+
+### SetCustomMetadataNil
+
+`func (o *ManualAccountObject) SetCustomMetadataNil(b bool)`
+
+ SetCustomMetadataNil sets the value for CustomMetadata to be an explicit nil
+
+### UnsetCustomMetadata
+`func (o *ManualAccountObject) UnsetCustomMetadata()`
+
+UnsetCustomMetadata ensures that no value is present for CustomMetadata, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

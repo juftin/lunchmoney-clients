@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**balances** | [**List[BalanceHistoryUpdateItemObject]**](BalanceHistoryUpdateItemObject.md) | One or more monthly balance history entries to upsert. Each entry uses &#x60;month&#x60; (YYYY-MM) and &#x60;balance&#x60;. Do not include response-only fields such as &#x60;type&#x60;. PUT responses return only the &#x60;type: historical&#x60; entries modified by the request.  | 
+**balances** | [**List[BalanceHistoryUpdateItemRequestObject]**](BalanceHistoryUpdateItemRequestObject.md) | One or more monthly balance history entries to upsert. Each entry uses &#x60;month&#x60; (YYYY-MM) and &#x60;balance&#x60;. Do not include response-only fields such as &#x60;type&#x60;. PUT responses return only the &#x60;type: historical&#x60; entries modified by the request.  | 
 
 ## Example
 
