@@ -543,7 +543,7 @@ import (
 func main() {
 	accountType := "accountType_example" // string | Account family to update. Use `manual`, `plaid`, `crypto_manual`, or `deleted`.
 	accountId := int32(56) // int32 | Account or deleted-source identifier within the selected `account_type`.
-	upsertBalanceHistoryRequestObject := *openapiclient.NewUpsertBalanceHistoryRequestObject([]openapiclient.BalanceHistoryUpdateItemObject{*openapiclient.NewBalanceHistoryUpdateItemObject("2026-06", openapiclient.balanceHistoryUpdateItemObject_balance{Float64: new(float64)})}) // UpsertBalanceHistoryRequestObject | 
+	upsertBalanceHistoryRequestObject := *openapiclient.NewUpsertBalanceHistoryRequestObject([]openapiclient.BalanceHistoryUpdateItemRequestObject{*openapiclient.NewBalanceHistoryUpdateItemRequestObject("2026-06", openapiclient.balanceHistoryUpdateItemRequestObject_balance{Float64: new(float64)})}) // UpsertBalanceHistoryRequestObject | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -618,7 +618,7 @@ import (
 func main() {
 	accountId := int32(56) // int32 | Synced crypto account identifier to update.
 	symbol := "symbol_example" // string | Crypto symbol identifying one balance stream within the synced crypto account.
-	upsertBalanceHistoryRequestObject := *openapiclient.NewUpsertBalanceHistoryRequestObject([]openapiclient.BalanceHistoryUpdateItemObject{*openapiclient.NewBalanceHistoryUpdateItemObject("2026-06", openapiclient.balanceHistoryUpdateItemObject_balance{Float64: new(float64)})}) // UpsertBalanceHistoryRequestObject | 
+	upsertBalanceHistoryRequestObject := *openapiclient.NewUpsertBalanceHistoryRequestObject([]openapiclient.BalanceHistoryUpdateItemRequestObject{*openapiclient.NewBalanceHistoryUpdateItemRequestObject("2026-06", openapiclient.balanceHistoryUpdateItemRequestObject_balance{Float64: new(float64)})}) // UpsertBalanceHistoryRequestObject | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

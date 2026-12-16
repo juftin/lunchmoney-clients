@@ -1,9 +1,9 @@
 /*
 Lunch Money API - v2
 
-### Introduction  Welcome to the Lunch Money v2 API reference. This is the **v2.11.2** spec.  The API is available at `https://api.lunchmoney.dev/v2`. Get your access token from the [Lunch Money developers page](https://my.lunchmoney.app/developers).   **Try it from these docs**  These docs are interactive — use **Test request** on any endpoint to call the API from this page. Choose a LIVE or MOCK service from the Server dropdown. Requests sent to `https://api.lunchmoney.dev/v2` can <span class=\"red-text\"><strong>change or delete</strong></span> your data and are <span class=\"red-text\"><strong>permanent</strong></span>. See the [Getting Started Guide](https://lunchmoney.dev/v2/getting-started) before using the live API.  **Static mock server**  Explore without risk to real data. Select `https://mock.lunchmoney.dev/v2` in the Server dropdown to work with static mock data. POST, PUT, and DELETE requests will return realistic responses, but do not change the mock data.   **Client Libraries & SDKs**  An official TypeScript SDK is available on [NPM](https://www.npmjs.com/package/@lunch-money/v2-api-spec) and [GitHub](https://github.com/lunch-money/lunch-money-js-v2). For Python or other languages, see [lunchmoney-clients](https://github.com/juftin/lunchmoney-clients) or generate a client from [this OpenAPI spec](/v2/openapi).  **Migrating from v1**  The v2 API is not backwards compatible with v1. See the [Migration Guide](https://lunchmoney.dev/v2/migration-guide) for details.  **Useful links** - [Getting Started Guide](https://lunchmoney.dev/v2/getting-started) - [v2 API Overview](https://lunchmoney.dev/v2/overview) - [Version History](https://lunchmoney.dev/v2/version-history) - [Migration Guide](https://lunchmoney.dev/v2/migration-guide) - [Rate Limits](https://lunchmoney.dev/v2/rate-limits)
+### Introduction  Welcome to the Lunch Money v2 API reference. This is the **v2.11.3** spec.  The API is available at `https://api.lunchmoney.dev/v2`. Get your access token from the [Lunch Money developers page](https://my.lunchmoney.app/developers).   **Try it from these docs**  These docs are interactive — use **Test request** on any endpoint to call the API from this page. Choose a LIVE or MOCK service from the Server dropdown. Requests sent to `https://api.lunchmoney.dev/v2` can <span class=\"red-text\"><strong>change or delete</strong></span> your data and are <span class=\"red-text\"><strong>permanent</strong></span>. See the [Getting Started Guide](https://lunchmoney.dev/v2/getting-started) before using the live API.  **Static mock server**  Explore without risk to real data. Select `https://mock.lunchmoney.dev/v2` in the Server dropdown to work with static mock data. POST, PUT, and DELETE requests will return realistic responses, but do not change the mock data.   **Client Libraries & SDKs**  An official TypeScript SDK is available on [NPM](https://www.npmjs.com/package/@lunch-money/v2-api-spec) and [GitHub](https://github.com/lunch-money/lunch-money-js-v2). For Python or other languages, see [lunchmoney-clients](https://github.com/juftin/lunchmoney-clients) or generate a client from [this OpenAPI spec](/v2/openapi).  **Migrating from v1**  The v2 API is not backwards compatible with v1. See the [Migration Guide](https://lunchmoney.dev/v2/migration-guide) for details.  **Useful links** - [Getting Started Guide](https://lunchmoney.dev/v2/getting-started) - [v2 API Overview](https://lunchmoney.dev/v2/overview) - [Version History](https://lunchmoney.dev/v2/version-history) - [Migration Guide](https://lunchmoney.dev/v2/migration-guide) - [Rate Limits](https://lunchmoney.dev/v2/rate-limits)
 
-API version: 2.11.2
+API version: 2.11.3
 Contact: devsupport@lunchmoney.app
 */
 
@@ -24,15 +24,15 @@ var _ MappedNullable = &CreateManualAccountRequestObject{}
 type CreateManualAccountRequestObject struct {
 	// Name of the manual account
 	Name string `json:"name"`
+	// The type of manual account
+	Type AccountTypeEnum `json:"type"`
+	Balance CreateManualAccountRequestObjectBalance `json:"balance"`
 	// Name of the institution holding the manual account. If omitted or `null`, no institution name is set.
 	InstitutionName NullableString `json:"institution_name,omitempty"`
 	// Display name of the manual account. If omitted or `null`, it is derived from `institution_name` and `name`. An explicitly set display name must be unique for the budget account.
 	DisplayName NullableString `json:"display_name,omitempty"`
-	// The type of manual account
-	Type AccountTypeEnum `json:"type"`
 	// Manual account subtype. If omitted or `null`, no subtype is set. Examples include retirement, checking, savings, and prepaid credit card.
 	Subtype NullableString `json:"subtype,omitempty"`
-	Balance CreateManualAccountRequestObjectBalance `json:"balance"`
 	// Date/time the balance of the manual account was last updated in ISO 8601 extended format
 	BalanceAsOf NullableString `json:"balance_as_of,omitempty"`
 	// Three-letter lowercase currency code of the transaction in ISO 4217 format
@@ -100,6 +100,54 @@ func (o *CreateManualAccountRequestObject) GetNameOk() (*string, bool) {
 // SetName sets field value
 func (o *CreateManualAccountRequestObject) SetName(v string) {
 	o.Name = v
+}
+
+// GetType returns the Type field value
+func (o *CreateManualAccountRequestObject) GetType() AccountTypeEnum {
+	if o == nil {
+		var ret AccountTypeEnum
+		return ret
+	}
+
+	return o.Type
+}
+
+// GetTypeOk returns a tuple with the Type field value
+// and a boolean to check if the value has been set.
+func (o *CreateManualAccountRequestObject) GetTypeOk() (*AccountTypeEnum, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Type, true
+}
+
+// SetType sets field value
+func (o *CreateManualAccountRequestObject) SetType(v AccountTypeEnum) {
+	o.Type = v
+}
+
+// GetBalance returns the Balance field value
+func (o *CreateManualAccountRequestObject) GetBalance() CreateManualAccountRequestObjectBalance {
+	if o == nil {
+		var ret CreateManualAccountRequestObjectBalance
+		return ret
+	}
+
+	return o.Balance
+}
+
+// GetBalanceOk returns a tuple with the Balance field value
+// and a boolean to check if the value has been set.
+func (o *CreateManualAccountRequestObject) GetBalanceOk() (*CreateManualAccountRequestObjectBalance, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Balance, true
+}
+
+// SetBalance sets field value
+func (o *CreateManualAccountRequestObject) SetBalance(v CreateManualAccountRequestObjectBalance) {
+	o.Balance = v
 }
 
 // GetInstitutionName returns the InstitutionName field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -186,30 +234,6 @@ func (o *CreateManualAccountRequestObject) UnsetDisplayName() {
 	o.DisplayName.Unset()
 }
 
-// GetType returns the Type field value
-func (o *CreateManualAccountRequestObject) GetType() AccountTypeEnum {
-	if o == nil {
-		var ret AccountTypeEnum
-		return ret
-	}
-
-	return o.Type
-}
-
-// GetTypeOk returns a tuple with the Type field value
-// and a boolean to check if the value has been set.
-func (o *CreateManualAccountRequestObject) GetTypeOk() (*AccountTypeEnum, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Type, true
-}
-
-// SetType sets field value
-func (o *CreateManualAccountRequestObject) SetType(v AccountTypeEnum) {
-	o.Type = v
-}
-
 // GetSubtype returns the Subtype field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CreateManualAccountRequestObject) GetSubtype() string {
 	if o == nil || IsNil(o.Subtype.Get()) {
@@ -250,30 +274,6 @@ func (o *CreateManualAccountRequestObject) SetSubtypeNil() {
 // UnsetSubtype ensures that no value is present for Subtype, not even an explicit nil
 func (o *CreateManualAccountRequestObject) UnsetSubtype() {
 	o.Subtype.Unset()
-}
-
-// GetBalance returns the Balance field value
-func (o *CreateManualAccountRequestObject) GetBalance() CreateManualAccountRequestObjectBalance {
-	if o == nil {
-		var ret CreateManualAccountRequestObjectBalance
-		return ret
-	}
-
-	return o.Balance
-}
-
-// GetBalanceOk returns a tuple with the Balance field value
-// and a boolean to check if the value has been set.
-func (o *CreateManualAccountRequestObject) GetBalanceOk() (*CreateManualAccountRequestObjectBalance, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Balance, true
-}
-
-// SetBalance sets field value
-func (o *CreateManualAccountRequestObject) SetBalance(v CreateManualAccountRequestObjectBalance) {
-	o.Balance = v
 }
 
 // GetBalanceAsOf returns the BalanceAsOf field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -542,17 +542,17 @@ func (o CreateManualAccountRequestObject) MarshalJSON() ([]byte, error) {
 func (o CreateManualAccountRequestObject) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["name"] = o.Name
+	toSerialize["type"] = o.Type
+	toSerialize["balance"] = o.Balance
 	if o.InstitutionName.IsSet() {
 		toSerialize["institution_name"] = o.InstitutionName.Get()
 	}
 	if o.DisplayName.IsSet() {
 		toSerialize["display_name"] = o.DisplayName.Get()
 	}
-	toSerialize["type"] = o.Type
 	if o.Subtype.IsSet() {
 		toSerialize["subtype"] = o.Subtype.Get()
 	}
-	toSerialize["balance"] = o.Balance
 	if o.BalanceAsOf.IsSet() {
 		toSerialize["balance_as_of"] = o.BalanceAsOf.Get()
 	}

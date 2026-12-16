@@ -1,9 +1,9 @@
 /*
 Lunch Money API - v2
 
-### Introduction  Welcome to the Lunch Money v2 API reference. This is the **v2.11.2** spec.  The API is available at `https://api.lunchmoney.dev/v2`. Get your access token from the [Lunch Money developers page](https://my.lunchmoney.app/developers).   **Try it from these docs**  These docs are interactive — use **Test request** on any endpoint to call the API from this page. Choose a LIVE or MOCK service from the Server dropdown. Requests sent to `https://api.lunchmoney.dev/v2` can <span class=\"red-text\"><strong>change or delete</strong></span> your data and are <span class=\"red-text\"><strong>permanent</strong></span>. See the [Getting Started Guide](https://lunchmoney.dev/v2/getting-started) before using the live API.  **Static mock server**  Explore without risk to real data. Select `https://mock.lunchmoney.dev/v2` in the Server dropdown to work with static mock data. POST, PUT, and DELETE requests will return realistic responses, but do not change the mock data.   **Client Libraries & SDKs**  An official TypeScript SDK is available on [NPM](https://www.npmjs.com/package/@lunch-money/v2-api-spec) and [GitHub](https://github.com/lunch-money/lunch-money-js-v2). For Python or other languages, see [lunchmoney-clients](https://github.com/juftin/lunchmoney-clients) or generate a client from [this OpenAPI spec](/v2/openapi).  **Migrating from v1**  The v2 API is not backwards compatible with v1. See the [Migration Guide](https://lunchmoney.dev/v2/migration-guide) for details.  **Useful links** - [Getting Started Guide](https://lunchmoney.dev/v2/getting-started) - [v2 API Overview](https://lunchmoney.dev/v2/overview) - [Version History](https://lunchmoney.dev/v2/version-history) - [Migration Guide](https://lunchmoney.dev/v2/migration-guide) - [Rate Limits](https://lunchmoney.dev/v2/rate-limits)
+### Introduction  Welcome to the Lunch Money v2 API reference. This is the **v2.11.3** spec.  The API is available at `https://api.lunchmoney.dev/v2`. Get your access token from the [Lunch Money developers page](https://my.lunchmoney.app/developers).   **Try it from these docs**  These docs are interactive — use **Test request** on any endpoint to call the API from this page. Choose a LIVE or MOCK service from the Server dropdown. Requests sent to `https://api.lunchmoney.dev/v2` can <span class=\"red-text\"><strong>change or delete</strong></span> your data and are <span class=\"red-text\"><strong>permanent</strong></span>. See the [Getting Started Guide](https://lunchmoney.dev/v2/getting-started) before using the live API.  **Static mock server**  Explore without risk to real data. Select `https://mock.lunchmoney.dev/v2` in the Server dropdown to work with static mock data. POST, PUT, and DELETE requests will return realistic responses, but do not change the mock data.   **Client Libraries & SDKs**  An official TypeScript SDK is available on [NPM](https://www.npmjs.com/package/@lunch-money/v2-api-spec) and [GitHub](https://github.com/lunch-money/lunch-money-js-v2). For Python or other languages, see [lunchmoney-clients](https://github.com/juftin/lunchmoney-clients) or generate a client from [this OpenAPI spec](/v2/openapi).  **Migrating from v1**  The v2 API is not backwards compatible with v1. See the [Migration Guide](https://lunchmoney.dev/v2/migration-guide) for details.  **Useful links** - [Getting Started Guide](https://lunchmoney.dev/v2/getting-started) - [v2 API Overview](https://lunchmoney.dev/v2/overview) - [Version History](https://lunchmoney.dev/v2/version-history) - [Migration Guide](https://lunchmoney.dev/v2/migration-guide) - [Rate Limits](https://lunchmoney.dev/v2/rate-limits)
 
-API version: 2.11.2
+API version: 2.11.3
 Contact: devsupport@lunchmoney.app
 */
 
@@ -49,8 +49,6 @@ type ManualAccountObject struct {
 	ClosedOn NullableString `json:"closed_on"`
 	// An optional external_id that may be set or updated via the API
 	ExternalId NullableString `json:"external_id"`
-	// User defined JSON data that can be set or cleared via the API
-	CustomMetadata map[string]interface{} `json:"custom_metadata,omitempty"`
 	// If true, this account will not show up as an option for assignment when creating transactions manually
 	ExcludeFromTransactions bool `json:"exclude_from_transactions"`
 	// The name of the user who created the account
@@ -59,6 +57,8 @@ type ManualAccountObject struct {
 	CreatedAt time.Time `json:"created_at"`
 	// Date/time the account was last updated in ISO 8601 extended format
 	UpdatedAt time.Time `json:"updated_at"`
+	// User defined JSON data that can be set or cleared via the API
+	CustomMetadata map[string]interface{} `json:"custom_metadata,omitempty"`
 }
 
 type _ManualAccountObject ManualAccountObject
@@ -423,39 +423,6 @@ func (o *ManualAccountObject) SetExternalId(v string) {
 	o.ExternalId.Set(&v)
 }
 
-// GetCustomMetadata returns the CustomMetadata field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ManualAccountObject) GetCustomMetadata() map[string]interface{} {
-	if o == nil {
-		var ret map[string]interface{}
-		return ret
-	}
-	return o.CustomMetadata
-}
-
-// GetCustomMetadataOk returns a tuple with the CustomMetadata field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ManualAccountObject) GetCustomMetadataOk() (map[string]interface{}, bool) {
-	if o == nil || IsNil(o.CustomMetadata) {
-		return map[string]interface{}{}, false
-	}
-	return o.CustomMetadata, true
-}
-
-// HasCustomMetadata returns a boolean if a field has been set.
-func (o *ManualAccountObject) HasCustomMetadata() bool {
-	if o != nil && !IsNil(o.CustomMetadata) {
-		return true
-	}
-
-	return false
-}
-
-// SetCustomMetadata gets a reference to the given map[string]interface{} and assigns it to the CustomMetadata field.
-func (o *ManualAccountObject) SetCustomMetadata(v map[string]interface{}) {
-	o.CustomMetadata = v
-}
-
 // GetExcludeFromTransactions returns the ExcludeFromTransactions field value
 func (o *ManualAccountObject) GetExcludeFromTransactions() bool {
 	if o == nil {
@@ -552,6 +519,39 @@ func (o *ManualAccountObject) SetUpdatedAt(v time.Time) {
 	o.UpdatedAt = v
 }
 
+// GetCustomMetadata returns the CustomMetadata field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ManualAccountObject) GetCustomMetadata() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.CustomMetadata
+}
+
+// GetCustomMetadataOk returns a tuple with the CustomMetadata field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ManualAccountObject) GetCustomMetadataOk() (map[string]interface{}, bool) {
+	if o == nil || IsNil(o.CustomMetadata) {
+		return map[string]interface{}{}, false
+	}
+	return o.CustomMetadata, true
+}
+
+// HasCustomMetadata returns a boolean if a field has been set.
+func (o *ManualAccountObject) HasCustomMetadata() bool {
+	if o != nil && !IsNil(o.CustomMetadata) {
+		return true
+	}
+
+	return false
+}
+
+// SetCustomMetadata gets a reference to the given map[string]interface{} and assigns it to the CustomMetadata field.
+func (o *ManualAccountObject) SetCustomMetadata(v map[string]interface{}) {
+	o.CustomMetadata = v
+}
+
 func (o ManualAccountObject) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -575,13 +575,13 @@ func (o ManualAccountObject) ToMap() (map[string]interface{}, error) {
 	toSerialize["status"] = o.Status
 	toSerialize["closed_on"] = o.ClosedOn.Get()
 	toSerialize["external_id"] = o.ExternalId.Get()
-	if o.CustomMetadata != nil {
-		toSerialize["custom_metadata"] = o.CustomMetadata
-	}
 	toSerialize["exclude_from_transactions"] = o.ExcludeFromTransactions
 	toSerialize["created_by_name"] = o.CreatedByName
 	toSerialize["created_at"] = o.CreatedAt
 	toSerialize["updated_at"] = o.UpdatedAt
+	if o.CustomMetadata != nil {
+		toSerialize["custom_metadata"] = o.CustomMetadata
+	}
 	return toSerialize, nil
 }
 

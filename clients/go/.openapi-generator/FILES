@@ -33,10 +33,9 @@ docs/BalanceHistorySourceCryptoSynced.md
 docs/BalanceHistorySourceDeleted.md
 docs/BalanceHistorySourceManual.md
 docs/BalanceHistorySourcePlaid.md
-docs/BalanceHistoryUpdateItemObject.md
-docs/BalanceHistoryUpdateItemObjectBalance.md
+docs/BalanceHistoryUpdateItemRequestObject.md
+docs/BalanceHistoryUpdateItemRequestObjectBalance.md
 docs/BudgetInvalidPeriodErrorObject.md
-docs/BudgetObject.md
 docs/BudgetSettingsResponseObject.md
 docs/BudgetUpsertResponseObject.md
 docs/BudgetsAPI.md
@@ -162,10 +161,9 @@ model_balance_history_source_crypto_synced.go
 model_balance_history_source_deleted.go
 model_balance_history_source_manual.go
 model_balance_history_source_plaid.go
-model_balance_history_update_item_object.go
-model_balance_history_update_item_object_balance.go
+model_balance_history_update_item_request_object.go
+model_balance_history_update_item_request_object_balance.go
 model_budget_invalid_period_error_object.go
-model_budget_object.go
 model_budget_settings_response_object.go
 model_budget_upsert_response_object.go
 model_category_object.go

@@ -1,9 +1,9 @@
 /*
 Lunch Money API - v2
 
-### Introduction  Welcome to the Lunch Money v2 API reference. This is the **v2.11.2** spec.  The API is available at `https://api.lunchmoney.dev/v2`. Get your access token from the [Lunch Money developers page](https://my.lunchmoney.app/developers).   **Try it from these docs**  These docs are interactive — use **Test request** on any endpoint to call the API from this page. Choose a LIVE or MOCK service from the Server dropdown. Requests sent to `https://api.lunchmoney.dev/v2` can <span class=\"red-text\"><strong>change or delete</strong></span> your data and are <span class=\"red-text\"><strong>permanent</strong></span>. See the [Getting Started Guide](https://lunchmoney.dev/v2/getting-started) before using the live API.  **Static mock server**  Explore without risk to real data. Select `https://mock.lunchmoney.dev/v2` in the Server dropdown to work with static mock data. POST, PUT, and DELETE requests will return realistic responses, but do not change the mock data.   **Client Libraries & SDKs**  An official TypeScript SDK is available on [NPM](https://www.npmjs.com/package/@lunch-money/v2-api-spec) and [GitHub](https://github.com/lunch-money/lunch-money-js-v2). For Python or other languages, see [lunchmoney-clients](https://github.com/juftin/lunchmoney-clients) or generate a client from [this OpenAPI spec](/v2/openapi).  **Migrating from v1**  The v2 API is not backwards compatible with v1. See the [Migration Guide](https://lunchmoney.dev/v2/migration-guide) for details.  **Useful links** - [Getting Started Guide](https://lunchmoney.dev/v2/getting-started) - [v2 API Overview](https://lunchmoney.dev/v2/overview) - [Version History](https://lunchmoney.dev/v2/version-history) - [Migration Guide](https://lunchmoney.dev/v2/migration-guide) - [Rate Limits](https://lunchmoney.dev/v2/rate-limits)
+### Introduction  Welcome to the Lunch Money v2 API reference. This is the **v2.11.3** spec.  The API is available at `https://api.lunchmoney.dev/v2`. Get your access token from the [Lunch Money developers page](https://my.lunchmoney.app/developers).   **Try it from these docs**  These docs are interactive — use **Test request** on any endpoint to call the API from this page. Choose a LIVE or MOCK service from the Server dropdown. Requests sent to `https://api.lunchmoney.dev/v2` can <span class=\"red-text\"><strong>change or delete</strong></span> your data and are <span class=\"red-text\"><strong>permanent</strong></span>. See the [Getting Started Guide](https://lunchmoney.dev/v2/getting-started) before using the live API.  **Static mock server**  Explore without risk to real data. Select `https://mock.lunchmoney.dev/v2` in the Server dropdown to work with static mock data. POST, PUT, and DELETE requests will return realistic responses, but do not change the mock data.   **Client Libraries & SDKs**  An official TypeScript SDK is available on [NPM](https://www.npmjs.com/package/@lunch-money/v2-api-spec) and [GitHub](https://github.com/lunch-money/lunch-money-js-v2). For Python or other languages, see [lunchmoney-clients](https://github.com/juftin/lunchmoney-clients) or generate a client from [this OpenAPI spec](/v2/openapi).  **Migrating from v1**  The v2 API is not backwards compatible with v1. See the [Migration Guide](https://lunchmoney.dev/v2/migration-guide) for details.  **Useful links** - [Getting Started Guide](https://lunchmoney.dev/v2/getting-started) - [v2 API Overview](https://lunchmoney.dev/v2/overview) - [Version History](https://lunchmoney.dev/v2/version-history) - [Migration Guide](https://lunchmoney.dev/v2/migration-guide) - [Rate Limits](https://lunchmoney.dev/v2/rate-limits)
 
-API version: 2.11.2
+API version: 2.11.3
 Contact: devsupport@lunchmoney.app
 */
 
@@ -23,7 +23,7 @@ var _ MappedNullable = &UpsertBalanceHistoryRequestObject{}
 // UpsertBalanceHistoryRequestObject struct for UpsertBalanceHistoryRequestObject
 type UpsertBalanceHistoryRequestObject struct {
 	// One or more monthly balance history entries to upsert. Each entry uses `month` (YYYY-MM) and `balance`. Do not include response-only fields such as `type`. PUT responses return only the `type: historical` entries modified by the request. 
-	Balances []BalanceHistoryUpdateItemObject `json:"balances"`
+	Balances []BalanceHistoryUpdateItemRequestObject `json:"balances"`
 }
 
 type _UpsertBalanceHistoryRequestObject UpsertBalanceHistoryRequestObject
@@ -32,7 +32,7 @@ type _UpsertBalanceHistoryRequestObject UpsertBalanceHistoryRequestObject
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewUpsertBalanceHistoryRequestObject(balances []BalanceHistoryUpdateItemObject) *UpsertBalanceHistoryRequestObject {
+func NewUpsertBalanceHistoryRequestObject(balances []BalanceHistoryUpdateItemRequestObject) *UpsertBalanceHistoryRequestObject {
 	this := UpsertBalanceHistoryRequestObject{}
 	this.Balances = balances
 	return &this
@@ -47,9 +47,9 @@ func NewUpsertBalanceHistoryRequestObjectWithDefaults() *UpsertBalanceHistoryReq
 }
 
 // GetBalances returns the Balances field value
-func (o *UpsertBalanceHistoryRequestObject) GetBalances() []BalanceHistoryUpdateItemObject {
+func (o *UpsertBalanceHistoryRequestObject) GetBalances() []BalanceHistoryUpdateItemRequestObject {
 	if o == nil {
-		var ret []BalanceHistoryUpdateItemObject
+		var ret []BalanceHistoryUpdateItemRequestObject
 		return ret
 	}
 
@@ -58,7 +58,7 @@ func (o *UpsertBalanceHistoryRequestObject) GetBalances() []BalanceHistoryUpdate
 
 // GetBalancesOk returns a tuple with the Balances field value
 // and a boolean to check if the value has been set.
-func (o *UpsertBalanceHistoryRequestObject) GetBalancesOk() ([]BalanceHistoryUpdateItemObject, bool) {
+func (o *UpsertBalanceHistoryRequestObject) GetBalancesOk() ([]BalanceHistoryUpdateItemRequestObject, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -66,7 +66,7 @@ func (o *UpsertBalanceHistoryRequestObject) GetBalancesOk() ([]BalanceHistoryUpd
 }
 
 // SetBalances sets field value
-func (o *UpsertBalanceHistoryRequestObject) SetBalances(v []BalanceHistoryUpdateItemObject) {
+func (o *UpsertBalanceHistoryRequestObject) SetBalances(v []BalanceHistoryUpdateItemRequestObject) {
 	o.Balances = v
 }
 
