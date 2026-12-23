@@ -1,9 +1,9 @@
 /*
 Lunch Money API - v2
 
-### Introduction  Welcome to the Lunch Money v2 API reference. This is the **v2.11.3** spec.  The API is available at `https://api.lunchmoney.dev/v2`. Get your access token from the [Lunch Money developers page](https://my.lunchmoney.app/developers).   **Try it from these docs**  These docs are interactive — use **Test request** on any endpoint to call the API from this page. Choose a LIVE or MOCK service from the Server dropdown. Requests sent to `https://api.lunchmoney.dev/v2` can <span class=\"red-text\"><strong>change or delete</strong></span> your data and are <span class=\"red-text\"><strong>permanent</strong></span>. See the [Getting Started Guide](https://lunchmoney.dev/v2/getting-started) before using the live API.  **Static mock server**  Explore without risk to real data. Select `https://mock.lunchmoney.dev/v2` in the Server dropdown to work with static mock data. POST, PUT, and DELETE requests will return realistic responses, but do not change the mock data.   **Client Libraries & SDKs**  An official TypeScript SDK is available on [NPM](https://www.npmjs.com/package/@lunch-money/v2-api-spec) and [GitHub](https://github.com/lunch-money/lunch-money-js-v2). For Python or other languages, see [lunchmoney-clients](https://github.com/juftin/lunchmoney-clients) or generate a client from [this OpenAPI spec](/v2/openapi).  **Migrating from v1**  The v2 API is not backwards compatible with v1. See the [Migration Guide](https://lunchmoney.dev/v2/migration-guide) for details.  **Useful links** - [Getting Started Guide](https://lunchmoney.dev/v2/getting-started) - [v2 API Overview](https://lunchmoney.dev/v2/overview) - [Version History](https://lunchmoney.dev/v2/version-history) - [Migration Guide](https://lunchmoney.dev/v2/migration-guide) - [Rate Limits](https://lunchmoney.dev/v2/rate-limits)
+### Introduction Welcome to the Lunch Money v2 API reference. This is the **v2.11.4** spec. The API is available at `https://api.lunchmoney.dev/v2`. Use a personal access token from the [Lunch Money Developers page](https://my.lunchmoney.app/developers) for API exploration or work with your own budget account. Applications built for other Lunch Money users should use an [OAuth access token issued after the user authorizes the application](https://lunchmoney.dev/oauth).  **Try it from these docs** These docs are interactive — use **Test request** on any endpoint to call the API from this page. Choose a LIVE or MOCK service from the Server dropdown. Requests sent to `https://api.lunchmoney.dev/v2` can <span class=\"red-text\"><strong>change or delete</strong></span> your data and are <span class=\"red-text\"><strong>permanent</strong></span>. See the [Getting Started Guide](https://lunchmoney.dev/v2/getting-started) before using the live API. **Static mock server** Explore without risk to real data. Select `https://mock.lunchmoney.dev/v2` in the Server dropdown to work with static mock data. POST, PUT, and DELETE requests will return realistic responses, but do not change the mock data.  **Client Libraries & SDKs** An official TypeScript SDK is available on [NPM](https://www.npmjs.com/package/@lunch-money/v2-api-spec) and [GitHub](https://github.com/lunch-money/lunch-money-js-v2). For Python or other languages, see [lunchmoney-clients](https://github.com/juftin/lunchmoney-clients) or generate a client from [this OpenAPI spec](/v2/openapi). **Migrating from v1** The v2 API is not backwards compatible with v1. See the [Migration Guide](https://lunchmoney.dev/v2/migration-guide) for details. **Useful links** - [Getting Started Guide](https://lunchmoney.dev/v2/getting-started) - [v2 API Overview](https://lunchmoney.dev/v2/overview) - [Version History](https://lunchmoney.dev/v2/version-history) - [Migration Guide](https://lunchmoney.dev/v2/migration-guide) - [Rate Limits](https://lunchmoney.dev/v2/rate-limits)
 
-API version: 2.11.3
+API version: 2.11.4
 Contact: devsupport@lunchmoney.app
 */
 
@@ -32,13 +32,13 @@ type UpdateTransactionsRequestTransactionsInner struct {
 	Currency *CurrencyEnum `json:"currency,omitempty"`
 	// The unique identifier of the associated recurring item that this transaction matches.
 	RecurringId NullableInt32 `json:"recurring_id,omitempty"`
-	// The new payee for the transaction. 
+	// The new payee for the transaction.
 	Payee *string `json:"payee,omitempty"`
 	// Original payee name. Cannot be changed. Ignored if set.
 	OriginalName NullableString `json:"original_name,omitempty"`
 	// Unique identifier of the category for this transaction. Set this to null to clear the transaction's category.
 	CategoryId NullableInt32 `json:"category_id,omitempty"`
-	// New notes for the transaction. Set this to an empty string to clear the existing notes. 
+	// New notes for the transaction. Set this to an empty string to clear the existing notes.
 	Notes NullableString `json:"notes,omitempty"`
 	// The unique identifier of the manual account associated with this transaction. Set this to null to disassociate the transaction with an account. If set, `plaid_account_id` may not also be set to a non null value. Moving an existing transaction to another account will not work if the transaction belongs to a synced account whose \"Allow Modifications to Transactions\" property is not set.
 	ManualAccountId NullableInt32 `json:"manual_account_id,omitempty"`
@@ -74,7 +74,7 @@ type UpdateTransactionsRequestTransactionsInner struct {
 	IsGroupParent *bool `json:"is_group_parent,omitempty"`
 	// A transaction group ID if this transaction is part of a group. Grouped transactions may not be modified with this API. Use the `transactions/group` endpoint instead. Ignored if set.
 	GroupParentId NullableInt64 `json:"group_parent_id,omitempty"`
-	// System defined original source of the transaction. Ignored if set. 
+	// System defined original source of the transaction. Ignored if set.
 	Source NullableString `json:"source,omitempty"`
 }
 

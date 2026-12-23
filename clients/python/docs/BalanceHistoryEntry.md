@@ -1,6 +1,6 @@
 # BalanceHistoryEntry
 
-A monthly balance history entry. Discriminated by `type`. `historical` entries are stored snapshots of past months with an `id`. `current` entries are ephemeral snapshots with no balance-entry `id`. 
+A monthly balance history entry. Discriminated by `type`. `historical` entries are stored snapshots of past months with an `id`. `current` entries are ephemeral snapshots with no balance-entry `id`.
 
 ## Properties
 

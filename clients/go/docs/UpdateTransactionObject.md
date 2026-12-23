@@ -9,10 +9,10 @@ Name | Type | Description | Notes
 **Amount** | Pointer to [**UpdateTransactionObjectAmount**](UpdateTransactionObjectAmount.md) |  | [optional] 
 **Currency** | Pointer to [**CurrencyEnum**](CurrencyEnum.md) | Three-letter lowercase currency code of the transaction in ISO 4217 format.&lt;br&gt; May not be updated on transactions that belong to a synced account with the \&quot;Allow Modifications to Transactions\&quot; property disabled. | [optional] 
 **RecurringId** | Pointer to **NullableInt32** | The unique identifier of the associated recurring item that this transaction matches. | [optional] 
-**Payee** | Pointer to **string** | The new payee for the transaction.  | [optional] 
+**Payee** | Pointer to **string** | The new payee for the transaction. | [optional] 
 **OriginalName** | Pointer to **NullableString** | Original payee name. Cannot be changed. Ignored if set. | [optional] 
 **CategoryId** | Pointer to **NullableInt32** | Unique identifier of the category for this transaction. Set this to null to clear the transaction&#39;s category. | [optional] 
-**Notes** | Pointer to **NullableString** | New notes for the transaction. Set this to an empty string to clear the existing notes.  | [optional] 
+**Notes** | Pointer to **NullableString** | New notes for the transaction. Set this to an empty string to clear the existing notes. | [optional] 
 **ManualAccountId** | Pointer to **NullableInt32** | The unique identifier of the manual account associated with this transaction. Set this to null to disassociate the transaction with an account. If set, &#x60;plaid_account_id&#x60; may not also be set to a non null value. Moving an existing transaction to another account will not work if the transaction belongs to a synced account whose \&quot;Allow Modifications to Transactions\&quot; property is not set. | [optional] 
 **PlaidAccountId** | Pointer to **NullableInt32** | The unique identifier of the Plaid account associated with this transaction. If set, &#x60;manual_account_id&#x60; may not also be set to a non null value. Attempting to modify this on a transaction associated with a Plaid account will not work if the account&#39;s \&quot;Allow Modifications to Transactions\&quot; property is not set. Similarly, this cannot be set to an id associated with this type of locked Plaid account. | [optional] 
 **TagIds** | Pointer to **[]int32** | A list of tag_ids for the tags associated with this transaction. If set, this property will overwrite any existing tags. Use &#x60;additional_tag_ids&#x60; to add tags to the existing transaction&#39;s tags. Set this to an empty array to remove all tags from a transaction. If set &#x60;additional_tag_ids&#x60; may not be set. | [optional] 
@@ -30,7 +30,7 @@ Name | Type | Description | Notes
 **SplitParentId** | Pointer to **NullableInt64** | A transaction ID if this is a split transaction. Split transactions may not be modified this API. Use the &#x60;transactions/split&#x60; endpoint instead. Ignored if set. | [optional] 
 **IsGroupParent** | Pointer to **bool** | System defined boolean indicating if this transaction represents a group of transactions. Grouped transactions may not be modified with this API. Use the &#x60;transactions/group&#x60; endpoint instead. Ignored if set. | [optional] 
 **GroupParentId** | Pointer to **NullableInt64** | A transaction group ID if this transaction is part of a group. Grouped transactions may not be modified with this API. Use the &#x60;transactions/group&#x60; endpoint instead. Ignored if set. | [optional] 
-**Source** | Pointer to **NullableString** | System defined original source of the transaction. Ignored if set.  | [optional] 
+**Source** | Pointer to **NullableString** | System defined original source of the transaction. Ignored if set. | [optional] 
 
 ## Methods
 

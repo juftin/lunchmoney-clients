@@ -10,10 +10,10 @@ Name | Type | Description | Notes
 **amount** | [**UpdateTransactionObjectAmount**](UpdateTransactionObjectAmount.md) |  | [optional] 
 **currency** | [**CurrencyEnum**](CurrencyEnum.md) | Three-letter lowercase currency code of the transaction in ISO 4217 format.&lt;br&gt; May not be updated on transactions that belong to a synced account with the \&quot;Allow Modifications to Transactions\&quot; property disabled. | [optional] 
 **recurring_id** | **int** | The unique identifier of the associated recurring item that this transaction matches. | [optional] 
-**payee** | **str** | The new payee for the transaction.  | [optional] 
+**payee** | **str** | The new payee for the transaction. | [optional] 
 **original_name** | **str** | Original payee name. Cannot be changed. Ignored if set. | [optional] 
 **category_id** | **int** | Unique identifier of the category for this transaction. Set this to null to clear the transaction&#39;s category. | [optional] 
-**notes** | **str** | New notes for the transaction. Set this to an empty string to clear the existing notes.  | [optional] 
+**notes** | **str** | New notes for the transaction. Set this to an empty string to clear the existing notes. | [optional] 
 **manual_account_id** | **int** | The unique identifier of the manual account associated with this transaction. Set this to null to disassociate the transaction with an account. If set, &#x60;plaid_account_id&#x60; may not also be set to a non null value. Moving an existing transaction to another account will not work if the transaction belongs to a synced account whose \&quot;Allow Modifications to Transactions\&quot; property is not set. | [optional] 
 **plaid_account_id** | **int** | The unique identifier of the Plaid account associated with this transaction. If set, &#x60;manual_account_id&#x60; may not also be set to a non null value. Attempting to modify this on a transaction associated with a Plaid account will not work if the account&#39;s \&quot;Allow Modifications to Transactions\&quot; property is not set. Similarly, this cannot be set to an id associated with this type of locked Plaid account. | [optional] 
 **tag_ids** | **List[int]** | A list of tag_ids for the tags associated with this transaction. If set, this property will overwrite any existing tags. Use &#x60;additional_tag_ids&#x60; to add tags to the existing transaction&#39;s tags. Set this to an empty array to remove all tags from a transaction. If set &#x60;additional_tag_ids&#x60; may not be set. | [optional] 
@@ -31,7 +31,7 @@ Name | Type | Description | Notes
 **split_parent_id** | **int** | A transaction ID if this is a split transaction. Split transactions may not be modified this API. Use the &#x60;transactions/split&#x60; endpoint instead. Ignored if set. | [optional] 
 **is_group_parent** | **bool** | System defined boolean indicating if this transaction represents a group of transactions. Grouped transactions may not be modified with this API. Use the &#x60;transactions/group&#x60; endpoint instead. Ignored if set. | [optional] 
 **group_parent_id** | **int** | A transaction group ID if this transaction is part of a group. Grouped transactions may not be modified with this API. Use the &#x60;transactions/group&#x60; endpoint instead. Ignored if set. | [optional] 
-**source** | **str** | System defined original source of the transaction. Ignored if set.  | [optional] 
+**source** | **str** | System defined original source of the transaction. Ignored if set. | [optional] 
 
 ## Example
 

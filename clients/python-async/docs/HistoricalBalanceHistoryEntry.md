@@ -1,6 +1,6 @@
 # HistoricalBalanceHistoryEntry
 
-A stored monthly balance for a past month. The `id` may be used with balance history entry endpoints. The balance represents the account balance at or around the end of `month`. 
+A stored monthly balance for a past month. The `id` may be used with balance history entry endpoints. The balance represents the account balance at or around the end of `month`.
 
 ## Properties
 
