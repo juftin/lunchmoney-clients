@@ -66,7 +66,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -100,8 +100,8 @@ import (
 
 func main() {
 	id := int32(119807) // int32 | ID of the manual account to delete
-	deleteItems := true // bool | When set to true will also delete any transactions, rules, and recurring items associated with this account. Use this option with caution, it is irreversible! (optional) (default to false)
-	deleteBalanceHistory := true // bool | When set to true will delete any balance history associated with this account. (optional) (default to false)
+	deleteItems := true // bool | When set to `true`, also deletes any transactions and recurring items associated with this account. Rules that referenced the account are unlinked rather than deleted. Use this option with caution, it is irreversible! OAuth clients must have both `manual_accounts:delete` and `transactions:delete`; otherwise the request returns a `403` `insufficient_scope` error. (optional) (default to false)
+	deleteBalanceHistory := true // bool | When set to `true`, deletes any balance history associated with this account. OAuth clients must have both `manual_accounts:delete` and `balance_history:delete`; otherwise the request returns a `403` `insufficient_scope` error. (optional) (default to false)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -129,8 +129,8 @@ Other parameters are passed through a pointer to a apiDeleteManualAccountRequest
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **deleteItems** | **bool** | When set to true will also delete any transactions, rules, and recurring items associated with this account. Use this option with caution, it is irreversible! | [default to false]
- **deleteBalanceHistory** | **bool** | When set to true will delete any balance history associated with this account. | [default to false]
+ **deleteItems** | **bool** | When set to &#x60;true&#x60;, also deletes any transactions and recurring items associated with this account. Rules that referenced the account are unlinked rather than deleted. Use this option with caution, it is irreversible! OAuth clients must have both &#x60;manual_accounts:delete&#x60; and &#x60;transactions:delete&#x60;; otherwise the request returns a &#x60;403&#x60; &#x60;insufficient_scope&#x60; error. | [default to false]
+ **deleteBalanceHistory** | **bool** | When set to &#x60;true&#x60;, deletes any balance history associated with this account. OAuth clients must have both &#x60;manual_accounts:delete&#x60; and &#x60;balance_history:delete&#x60;; otherwise the request returns a &#x60;403&#x60; &#x60;insufficient_scope&#x60; error. | [default to false]
 
 ### Return type
 
@@ -138,7 +138,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -199,7 +199,7 @@ Other parameters are passed through a pointer to a apiGetAllManualAccountsReques
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -269,7 +269,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -341,7 +341,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 

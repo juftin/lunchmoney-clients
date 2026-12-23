@@ -20,6 +20,7 @@ Create a new manually-managed account.
 
 ### Example
 
+* OAuth Authentication (oauth2Security):
 * Bearer (JWT) Authentication (bearerSecurity):
 
 ```python
@@ -39,6 +40,8 @@ configuration = lunchmoney.Configuration(
 # in accordance with the API server security policy.
 # Examples for each auth method are provided below, use the example that
 # satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
 
 # Configure Bearer authorization (JWT): bearerSecurity
 configuration = lunchmoney.Configuration(
@@ -75,7 +78,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -99,10 +102,12 @@ Name | Type | Description  | Notes
 
 Delete a manual account
 
-Deletes the single manual account with the ID specified on the path. If any transactions exist with the `manual_account_id` property set to this account's ID they will appear with a warning when displayed in the web view.
+Deletes the single manual account with the ID specified on the path. If any transactions exist with the `manual_account_id` property set to this account's ID they will appear with a warning when displayed in the web view.<br><br>
+Optional query parameters can also delete items associated with this account, and require additional OAuth scopes.
 
 ### Example
 
+* OAuth Authentication (oauth2Security):
 * Bearer (JWT) Authentication (bearerSecurity):
 
 ```python
@@ -121,6 +126,8 @@ configuration = lunchmoney.Configuration(
 # Examples for each auth method are provided below, use the example that
 # satisfies your auth use case.
 
+configuration.access_token = os.environ["ACCESS_TOKEN"]
+
 # Configure Bearer authorization (JWT): bearerSecurity
 configuration = lunchmoney.Configuration(
     access_token = os.environ["BEARER_TOKEN"]
@@ -131,8 +138,8 @@ with lunchmoney.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = lunchmoney.ManualAccountsApi(api_client)
     id = 119807 # int | ID of the manual account to delete
-    delete_items = False # bool | When set to true will also delete any transactions, rules, and recurring items associated with this account. Use this option with caution, it is irreversible! (optional) (default to False)
-    delete_balance_history = False # bool | When set to true will delete any balance history associated with this account. (optional) (default to False)
+    delete_items = False # bool | When set to `true`, also deletes any transactions and recurring items associated with this account. Rules that referenced the account are unlinked rather than deleted. Use this option with caution, it is irreversible! OAuth clients must have both `manual_accounts:delete` and `transactions:delete`; otherwise the request returns a `403` `insufficient_scope` error. (optional) (default to False)
+    delete_balance_history = False # bool | When set to `true`, deletes any balance history associated with this account. OAuth clients must have both `manual_accounts:delete` and `balance_history:delete`; otherwise the request returns a `403` `insufficient_scope` error. (optional) (default to False)
 
     try:
         # Delete a manual account
@@ -149,8 +156,8 @@ with lunchmoney.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **int**| ID of the manual account to delete | 
- **delete_items** | **bool**| When set to true will also delete any transactions, rules, and recurring items associated with this account. Use this option with caution, it is irreversible! | [optional] [default to False]
- **delete_balance_history** | **bool**| When set to true will delete any balance history associated with this account. | [optional] [default to False]
+ **delete_items** | **bool**| When set to &#x60;true&#x60;, also deletes any transactions and recurring items associated with this account. Rules that referenced the account are unlinked rather than deleted. Use this option with caution, it is irreversible! OAuth clients must have both &#x60;manual_accounts:delete&#x60; and &#x60;transactions:delete&#x60;; otherwise the request returns a &#x60;403&#x60; &#x60;insufficient_scope&#x60; error. | [optional] [default to False]
+ **delete_balance_history** | **bool**| When set to &#x60;true&#x60;, deletes any balance history associated with this account. OAuth clients must have both &#x60;manual_accounts:delete&#x60; and &#x60;balance_history:delete&#x60;; otherwise the request returns a &#x60;403&#x60; &#x60;insufficient_scope&#x60; error. | [optional] [default to False]
 
 ### Return type
 
@@ -158,7 +165,7 @@ void (empty response body)
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -171,6 +178,7 @@ void (empty response body)
 |-------------|-------------|------------------|
 **204** | No Content |  -  |
 **401** | Unauthorized. This error occurs when an invalid API token is passed to the request. |  -  |
+**403** | Forbidden. The OAuth access token is missing one or more scopes required for this request. The &#x60;WWW-Authenticate&#x60; header lists every scope the request requires, including any the client already has. |  * WWW-Authenticate - Bearer challenge identifying the error as &#x60;insufficient_scope&#x60; and listing every scope required for the request as made. When several scopes are required, they appear in one challenge, space-separated. <br>  |
 **404** | Not Found |  -  |
 **429** | Too Many Requests. Retry your request after the number of seconds specified in the retry-after header. |  -  |
 **500** | Internal Server Error. Contact support. |  -  |
@@ -186,6 +194,7 @@ Retrieve a list of all manually-managed accounts associated with the user's acco
 
 ### Example
 
+* OAuth Authentication (oauth2Security):
 * Bearer (JWT) Authentication (bearerSecurity):
 
 ```python
@@ -204,6 +213,8 @@ configuration = lunchmoney.Configuration(
 # in accordance with the API server security policy.
 # Examples for each auth method are provided below, use the example that
 # satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
 
 # Configure Bearer authorization (JWT): bearerSecurity
 configuration = lunchmoney.Configuration(
@@ -236,7 +247,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -264,6 +275,7 @@ Retrieve the details of the manual account with the specified ID.
 
 ### Example
 
+* OAuth Authentication (oauth2Security):
 * Bearer (JWT) Authentication (bearerSecurity):
 
 ```python
@@ -282,6 +294,8 @@ configuration = lunchmoney.Configuration(
 # in accordance with the API server security policy.
 # Examples for each auth method are provided below, use the example that
 # satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
 
 # Configure Bearer authorization (JWT): bearerSecurity
 configuration = lunchmoney.Configuration(
@@ -318,7 +332,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -349,6 +363,7 @@ It is also possible to provide only the properties to be updated in the request 
 
 ### Example
 
+* OAuth Authentication (oauth2Security):
 * Bearer (JWT) Authentication (bearerSecurity):
 
 ```python
@@ -368,6 +383,8 @@ configuration = lunchmoney.Configuration(
 # in accordance with the API server security policy.
 # Examples for each auth method are provided below, use the example that
 # satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
 
 # Configure Bearer authorization (JWT): bearerSecurity
 configuration = lunchmoney.Configuration(
@@ -406,7 +423,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
