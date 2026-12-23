@@ -16,6 +16,7 @@ Retrieves a summary of the user's budget. Use this endpoint to access budget con
 
 ### Example
 
+* OAuth Authentication (oauth2Security):
 * Bearer (JWT) Authentication (bearerSecurity):
 
 ```python
@@ -34,6 +35,8 @@ configuration = lunchmoney.Configuration(
 # in accordance with the API server security policy.
 # Examples for each auth method are provided below, use the example that
 # satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
 
 # Configure Bearer authorization (JWT): bearerSecurity
 configuration = lunchmoney.Configuration(
@@ -82,7 +85,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 

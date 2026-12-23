@@ -66,7 +66,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -80,7 +80,7 @@ Name | Type | Description  | Notes
 
 ## GetTransactionById
 
-> TransactionObject GetTransactionById(ctx, id).Execute()
+> TransactionObject GetTransactionById(ctx, id).IncludeFiles(includeFiles).Execute()
 
 Get a single transaction
 
@@ -100,10 +100,11 @@ import (
 
 func main() {
 	id := int64(2112150654) // int64 | ID of the transaction to retrieve
+	includeFiles := true // bool | When `true`, the response includes `files`. OAuth clients must have both `transactions:read` and `transaction_attachments:read`; otherwise the request returns a `403` `insufficient_scope` error. When `false`, `files` is omitted and no additional scope is required. (optional) (default to true)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TransactionsAPI.GetTransactionById(context.Background(), id).Execute()
+	resp, r, err := apiClient.TransactionsAPI.GetTransactionById(context.Background(), id).IncludeFiles(includeFiles).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TransactionsAPI.GetTransactionById``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -129,6 +130,7 @@ Other parameters are passed through a pointer to a apiGetTransactionByIdRequest 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **includeFiles** | **bool** | When &#x60;true&#x60;, the response includes &#x60;files&#x60;. OAuth clients must have both &#x60;transactions:read&#x60; and &#x60;transaction_attachments:read&#x60;; otherwise the request returns a &#x60;403&#x60; &#x60;insufficient_scope&#x60; error. When &#x60;false&#x60;, &#x60;files&#x60; is omitted and no additional scope is required. | [default to true]
 
 ### Return type
 
@@ -136,7 +138,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -210,7 +212,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 

@@ -1,9 +1,9 @@
 /*
 Lunch Money API - v2
 
-### Introduction  Welcome to the Lunch Money v2 API reference. This is the **v2.11.3** spec.  The API is available at `https://api.lunchmoney.dev/v2`. Get your access token from the [Lunch Money developers page](https://my.lunchmoney.app/developers).   **Try it from these docs**  These docs are interactive — use **Test request** on any endpoint to call the API from this page. Choose a LIVE or MOCK service from the Server dropdown. Requests sent to `https://api.lunchmoney.dev/v2` can <span class=\"red-text\"><strong>change or delete</strong></span> your data and are <span class=\"red-text\"><strong>permanent</strong></span>. See the [Getting Started Guide](https://lunchmoney.dev/v2/getting-started) before using the live API.  **Static mock server**  Explore without risk to real data. Select `https://mock.lunchmoney.dev/v2` in the Server dropdown to work with static mock data. POST, PUT, and DELETE requests will return realistic responses, but do not change the mock data.   **Client Libraries & SDKs**  An official TypeScript SDK is available on [NPM](https://www.npmjs.com/package/@lunch-money/v2-api-spec) and [GitHub](https://github.com/lunch-money/lunch-money-js-v2). For Python or other languages, see [lunchmoney-clients](https://github.com/juftin/lunchmoney-clients) or generate a client from [this OpenAPI spec](/v2/openapi).  **Migrating from v1**  The v2 API is not backwards compatible with v1. See the [Migration Guide](https://lunchmoney.dev/v2/migration-guide) for details.  **Useful links** - [Getting Started Guide](https://lunchmoney.dev/v2/getting-started) - [v2 API Overview](https://lunchmoney.dev/v2/overview) - [Version History](https://lunchmoney.dev/v2/version-history) - [Migration Guide](https://lunchmoney.dev/v2/migration-guide) - [Rate Limits](https://lunchmoney.dev/v2/rate-limits)
+### Introduction Welcome to the Lunch Money v2 API reference. This is the **v2.11.4** spec. The API is available at `https://api.lunchmoney.dev/v2`. Use a personal access token from the [Lunch Money Developers page](https://my.lunchmoney.app/developers) for API exploration or work with your own budget account. Applications built for other Lunch Money users should use an [OAuth access token issued after the user authorizes the application](https://lunchmoney.dev/oauth).  **Try it from these docs** These docs are interactive — use **Test request** on any endpoint to call the API from this page. Choose a LIVE or MOCK service from the Server dropdown. Requests sent to `https://api.lunchmoney.dev/v2` can <span class=\"red-text\"><strong>change or delete</strong></span> your data and are <span class=\"red-text\"><strong>permanent</strong></span>. See the [Getting Started Guide](https://lunchmoney.dev/v2/getting-started) before using the live API. **Static mock server** Explore without risk to real data. Select `https://mock.lunchmoney.dev/v2` in the Server dropdown to work with static mock data. POST, PUT, and DELETE requests will return realistic responses, but do not change the mock data.  **Client Libraries & SDKs** An official TypeScript SDK is available on [NPM](https://www.npmjs.com/package/@lunch-money/v2-api-spec) and [GitHub](https://github.com/lunch-money/lunch-money-js-v2). For Python or other languages, see [lunchmoney-clients](https://github.com/juftin/lunchmoney-clients) or generate a client from [this OpenAPI spec](/v2/openapi). **Migrating from v1** The v2 API is not backwards compatible with v1. See the [Migration Guide](https://lunchmoney.dev/v2/migration-guide) for details. **Useful links** - [Getting Started Guide](https://lunchmoney.dev/v2/getting-started) - [v2 API Overview](https://lunchmoney.dev/v2/overview) - [Version History](https://lunchmoney.dev/v2/version-history) - [Migration Guide](https://lunchmoney.dev/v2/migration-guide) - [Rate Limits](https://lunchmoney.dev/v2/rate-limits)
 
-API version: 2.11.3
+API version: 2.11.4
 Contact: devsupport@lunchmoney.app
 */
 
@@ -43,7 +43,8 @@ CreateNewTransactions Insert one or more transactions.
 
 Use this endpoint to add transactions to a budget.<p>
 The request body for this endpoint must include a list of transactions with at least one transaction and not more than 500 transactions to insert.<p>
-The successful request to this endpoint will return a response body which will include two arrays:<br> - `transactions`: A list of transactions that were successfully inserted.<br> - `skipped_duplicates`: A list of transactions that were duplicates of existing transactions and were not inserted.
+The successful request to this endpoint will return a response body which will include two arrays:<br> - `transactions`: A list of transactions that were successfully inserted.<br> - `skipped_duplicates`: A list of transactions that were duplicates of existing transactions and were not inserted.<p>
+For OAuth clients, returned transactions include the `files` property only when the client has the `transaction_attachments:read` scope.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiCreateNewTransactionsRequest
@@ -395,7 +396,7 @@ func (r ApiGetAllTransactionsRequest) PlaidAccountId(plaidAccountId int32) ApiGe
 	return r
 }
 
-// Filter transactions to those associated with the specified recurring item ID. 
+// Filter transactions to those associated with the specified recurring item ID.
 func (r ApiGetAllTransactionsRequest) RecurringId(recurringId int32) ApiGetAllTransactionsRequest {
 	r.recurringId = &recurringId
 	return r
@@ -425,13 +426,13 @@ func (r ApiGetAllTransactionsRequest) Status(status string) ApiGetAllTransaction
 	return r
 }
 
-// Filter transactions by pending status. Set to &#x60;true&#x60; to return only pending transactions, or &#x60;false&#x60; to return only non-pending transactions. When this parameter is set, it takes precedence over &#x60;include_pending&#x60;. Note: Pending transactions always have a status of &#x60;unreviewed&#x60;, so when setting this parameter to &#x60;true&#x60;, either omit the &#x60;status&#x60; parameter or set it to &#x60;unreviewed&#x60;. 
+// Filter transactions by pending status. Set to &#x60;true&#x60; to return only pending transactions, or &#x60;false&#x60; to return only non-pending transactions. When this parameter is set, it takes precedence over &#x60;include_pending&#x60;. Note: Pending transactions always have a status of &#x60;unreviewed&#x60;, so when setting this parameter to &#x60;true&#x60;, either omit the &#x60;status&#x60; parameter or set it to &#x60;unreviewed&#x60;.
 func (r ApiGetAllTransactionsRequest) IsPending(isPending bool) ApiGetAllTransactionsRequest {
 	r.isPending = &isPending
 	return r
 }
 
-// By default, pending transactions are excluded from results. Set to &#x60;true&#x60; to include imported transactions with a pending status in the results. This query param is ignored if the &#x60;is_pending&#x60; query param is also set. 
+// By default, pending transactions are excluded from results. Set to &#x60;true&#x60; to include imported transactions with a pending status in the results. This query param is ignored if the &#x60;is_pending&#x60; query param is also set.
 func (r ApiGetAllTransactionsRequest) IncludePending(includePending bool) ApiGetAllTransactionsRequest {
 	r.includePending = &includePending
 	return r
@@ -461,7 +462,7 @@ func (r ApiGetAllTransactionsRequest) IncludeChildren(includeChildren bool) ApiG
 	return r
 }
 
-// By default, the &#x60;files&#x60; property is not included in the response. Set to true if you&#39;d like the responses to include a list of objects that describe any files attached to the transactions.
+// By default, the &#x60;files&#x60; property is not included in the response. Set to true if you&#39;d like the responses to include a list of objects that describe any files attached to the transactions. OAuth clients must have both &#x60;transactions:read&#x60; and &#x60;transaction_attachments:read&#x60;; otherwise the request returns a &#x60;403&#x60; &#x60;insufficient_scope&#x60; error.
 func (r ApiGetAllTransactionsRequest) IncludeFiles(includeFiles bool) ApiGetAllTransactionsRequest {
 	r.includeFiles = &includeFiles
 	return r
@@ -668,6 +669,17 @@ func (a *TransactionsBulkAPIService) GetAllTransactionsExecute(r ApiGetAllTransa
 					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResponseObject
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 		if localVarHTTPResponse.StatusCode == 429 {
 			var v ErrorResponseObject
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -727,7 +739,7 @@ You may submit complete transaction objects from the response returned by a `GET
 Transactions that have been previously split or grouped may not be modified by this endpoint. Therefore the `is_split_parent`, `split_parent_id`, `is_group_parent`, `group_parent_id`, and `children` properties are also ignored when provided in the request body.<br><br>
 Each transaction in the array **must** include an `id` property to identify which transaction to update, along with at least one other property to be updated. For example, a transaction object that contains only an `id` and `category_id` property is valid.<br><br>
 The request can include between 1 and 500 transactions to update in a single call.<br><br>
-**Rules and review status.** After the update is saved, any of the account's rules that are set to run on update are evaluated against each updated transaction in the request. A matching rule can change the category, payee, notes, tags or review status, or split or delete the transaction, and its changes are applied after, and can override, the values in your request, including `status`. The response reflects the final state. This endpoint does not create rules, and it does not apply the `auto_review_transaction_on_update` or `auto_create_category_rules` preferences. Omitting `status` leaves it unchanged unless a rule changes it. There is currently no request option to skip or create rules, and this endpoint takes no query parameters.
+**Rules and review status.** After the update is saved, any of the account's rules that are set to run on update are evaluated against each updated transaction in the request. A matching rule can change the category, payee, notes, tags or review status, or split or delete the transaction, and its changes are applied after, and can override, the values in your request, including `status`. The response reflects the final state. This endpoint does not create rules, and it does not apply the `auto_review_transaction_on_update` or `auto_create_category_rules` preferences. Omitting `status` leaves it unchanged unless a rule changes it. There is currently no request option to skip or create rules, and this endpoint takes no query parameters.<br><br> For OAuth clients, returned transactions include the `files` property only when the client has the `transaction_attachments:read` scope.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiUpdateTransactionsRequest

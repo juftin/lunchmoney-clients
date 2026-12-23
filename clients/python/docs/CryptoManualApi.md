@@ -18,11 +18,11 @@ Method | HTTP request | Description
 
 Create a manual crypto balance
 
-Create a manually managed crypto asset.<br><br>
-If `display_name` is `null`, clients may derive one from `institution_name` + `name`.
+Create a manually managed crypto asset.<br><br> If `display_name` is `null`, clients may derive one from `institution_name` + `name`.
 
 ### Example
 
+* OAuth Authentication (oauth2Security):
 * Bearer (JWT) Authentication (bearerSecurity):
 
 ```python
@@ -42,6 +42,8 @@ configuration = lunchmoney.Configuration(
 # in accordance with the API server security policy.
 # Examples for each auth method are provided below, use the example that
 # satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
 
 # Configure Bearer authorization (JWT): bearerSecurity
 configuration = lunchmoney.Configuration(
@@ -78,7 +80,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -102,11 +104,11 @@ Name | Type | Description  | Notes
 
 Add a new supported cryptocurrency
 
-Adds a new cryptocurrency to the supported manual-crypto list.<br><br>
-Lunch Money uses [CoinGecko](https://www.coingecko.com/us/coins/ethereum) to convert crypto balances to the user's primary currency. Users add a new supported cryptocurrency by submitting a CoinGecko coin-page URL. The server validates the URL, extracts the id from `/coins/{id}`, checks for an existing supported `coingecko_id`, validates the id against CoinGecko, then confirms the resolved symbol is not already supported before creating the new entry.
+Adds a new cryptocurrency to the supported manual-crypto list.<br><br> Lunch Money uses [CoinGecko](https://www.coingecko.com/us/coins/ethereum) to convert crypto balances to the user's primary currency. Users add a new supported cryptocurrency by submitting a CoinGecko coin-page URL. The server validates the URL, extracts the id from `/coins/{id}`, checks for an existing supported `coingecko_id`, validates the id against CoinGecko, then confirms the resolved symbol is not already supported before creating the new entry.
 
 ### Example
 
+* OAuth Authentication (oauth2Security):
 * Bearer (JWT) Authentication (bearerSecurity):
 
 ```python
@@ -126,6 +128,8 @@ configuration = lunchmoney.Configuration(
 # in accordance with the API server security policy.
 # Examples for each auth method are provided below, use the example that
 # satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
 
 # Configure Bearer authorization (JWT): bearerSecurity
 configuration = lunchmoney.Configuration(
@@ -162,7 +166,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -187,10 +191,11 @@ Name | Type | Description  | Notes
 
 Delete a manual crypto balance
 
-Delete a single manually managed crypto asset by ID.<p> If this crypto asset has a balance history, and you do not explicitly set the query parameter`keep_history`, a 422 response will be returned requesting you to explicitly set `keep_history` to `true` or `false`.
+Delete a single manually managed crypto asset by ID.<p> If this crypto asset has a balance history, and you do not explicitly set the query parameter `keep_history`, a 422 response will be returned requesting you to explicitly set `keep_history` to `true` or `false`. Setting `keep_history` to `false` deletes the associated balance history.
 
 ### Example
 
+* OAuth Authentication (oauth2Security):
 * Bearer (JWT) Authentication (bearerSecurity):
 
 ```python
@@ -209,6 +214,8 @@ configuration = lunchmoney.Configuration(
 # Examples for each auth method are provided below, use the example that
 # satisfies your auth use case.
 
+configuration.access_token = os.environ["ACCESS_TOKEN"]
+
 # Configure Bearer authorization (JWT): bearerSecurity
 configuration = lunchmoney.Configuration(
     access_token = os.environ["BEARER_TOKEN"]
@@ -219,7 +226,7 @@ with lunchmoney.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = lunchmoney.CryptoManualApi(api_client)
     id = 22001 # int | ID of the manual crypto balance to delete
-    keep_history = True # bool | Explicitly set to `true` to preserve balance history, or `false` to remove associated history during deletion. This must be set if the account has a balance history. (optional)
+    keep_history = True # bool | Explicitly set to `true` to preserve balance history, or `false` to remove associated history during deletion. This must be set if the account has a balance history.<br><br> An omitted or `true` value does not require an additional OAuth scope. OAuth clients that set `keep_history` to `false` must have both `crypto_manual:delete` and `balance_history:delete`; otherwise the request returns a `403` `insufficient_scope` error.<br><br> That `403` is returned before the account is looked up, so a request with `keep_history` set to `false` and without the required scopes returns `403` rather than `404` even when the id does not exist. (optional)
 
     try:
         # Delete a manual crypto balance
@@ -236,7 +243,7 @@ with lunchmoney.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **int**| ID of the manual crypto balance to delete | 
- **keep_history** | **bool**| Explicitly set to &#x60;true&#x60; to preserve balance history, or &#x60;false&#x60; to remove associated history during deletion. This must be set if the account has a balance history. | [optional] 
+ **keep_history** | **bool**| Explicitly set to &#x60;true&#x60; to preserve balance history, or &#x60;false&#x60; to remove associated history during deletion. This must be set if the account has a balance history.&lt;br&gt;&lt;br&gt; An omitted or &#x60;true&#x60; value does not require an additional OAuth scope. OAuth clients that set &#x60;keep_history&#x60; to &#x60;false&#x60; must have both &#x60;crypto_manual:delete&#x60; and &#x60;balance_history:delete&#x60;; otherwise the request returns a &#x60;403&#x60; &#x60;insufficient_scope&#x60; error.&lt;br&gt;&lt;br&gt; That &#x60;403&#x60; is returned before the account is looked up, so a request with &#x60;keep_history&#x60; set to &#x60;false&#x60; and without the required scopes returns &#x60;403&#x60; rather than &#x60;404&#x60; even when the id does not exist. | [optional] 
 
 ### Return type
 
@@ -244,7 +251,7 @@ void (empty response body)
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -257,6 +264,7 @@ void (empty response body)
 |-------------|-------------|------------------|
 **204** | No Content. The crypto asset has been deleted. |  -  |
 **401** | Unauthorized. This error occurs when an invalid API token is passed to the request. |  -  |
+**403** | Forbidden. The OAuth access token is missing one or more scopes required for this request. The &#x60;WWW-Authenticate&#x60; header lists every scope the request requires, including any the client already has. |  * WWW-Authenticate - Bearer challenge identifying the error as &#x60;insufficient_scope&#x60; and listing every scope required for the request as made. When several scopes are required, they appear in one challenge, space-separated. <br>  |
 **404** | Not Found |  -  |
 **422** | Unprocessable Content |  -  |
 **429** | Too Many Requests. Retry your request after the number of seconds specified in the retry-after header. |  -  |
@@ -273,6 +281,7 @@ Retrieve all manually managed crypto balances associated with the user's account
 
 ### Example
 
+* OAuth Authentication (oauth2Security):
 * Bearer (JWT) Authentication (bearerSecurity):
 
 ```python
@@ -291,6 +300,8 @@ configuration = lunchmoney.Configuration(
 # in accordance with the API server security policy.
 # Examples for each auth method are provided below, use the example that
 # satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
 
 # Configure Bearer authorization (JWT): bearerSecurity
 configuration = lunchmoney.Configuration(
@@ -323,7 +334,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -346,11 +357,11 @@ This endpoint does not need any parameter.
 
 Get all supported cryptocurrencies
 
-Retrieve the list of cryptocurrencies currently supported for manual tracking.<p>
-When creating a new manual crypto balance via `POST /crypto/manual`, the `symbol` you specify must match the `symbol` of one of the entries returned by this endpoint.
+Retrieve the list of cryptocurrencies currently supported for manual tracking.<p> When creating a new manual crypto balance via `POST /crypto/manual`, the `symbol` you specify must match the `symbol` of one of the entries returned by this endpoint.
 
 ### Example
 
+* OAuth Authentication (oauth2Security):
 * Bearer (JWT) Authentication (bearerSecurity):
 
 ```python
@@ -369,6 +380,8 @@ configuration = lunchmoney.Configuration(
 # in accordance with the API server security policy.
 # Examples for each auth method are provided below, use the example that
 # satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
 
 # Configure Bearer authorization (JWT): bearerSecurity
 configuration = lunchmoney.Configuration(
@@ -401,7 +414,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -428,6 +441,7 @@ Retrieve a single manually managed crypto balance by ID.
 
 ### Example
 
+* OAuth Authentication (oauth2Security):
 * Bearer (JWT) Authentication (bearerSecurity):
 
 ```python
@@ -446,6 +460,8 @@ configuration = lunchmoney.Configuration(
 # in accordance with the API server security policy.
 # Examples for each auth method are provided below, use the example that
 # satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
 
 # Configure Bearer authorization (JWT): bearerSecurity
 configuration = lunchmoney.Configuration(
@@ -482,7 +498,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -507,11 +523,11 @@ Name | Type | Description  | Notes
 
 Update a manual crypto balance
 
-Modify a manually managed crypto balance.<br><br>
-You may submit the response from `GET /crypto/manual/{id}` as the request body. System-defined properties are accepted according to the `x-updatable` metadata in the update schema.
+Modify a manually managed crypto balance.<br><br> You may submit the response from `GET /crypto/manual/{id}` as the request body. System-defined properties are accepted according to the `x-updatable` metadata in the update schema.
 
 ### Example
 
+* OAuth Authentication (oauth2Security):
 * Bearer (JWT) Authentication (bearerSecurity):
 
 ```python
@@ -531,6 +547,8 @@ configuration = lunchmoney.Configuration(
 # in accordance with the API server security policy.
 # Examples for each auth method are provided below, use the example that
 # satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
 
 # Configure Bearer authorization (JWT): bearerSecurity
 configuration = lunchmoney.Configuration(
@@ -569,7 +587,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 

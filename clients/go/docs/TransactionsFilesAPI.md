@@ -32,7 +32,7 @@ import (
 
 func main() {
 	transactionId := int64(2112150655) // int64 | 
-	file := os.NewFile(1234, "some_file") // *os.File | The file to attach via multipart form encoding.  File size may not exceed 10MB. 
+	file := os.NewFile(1234, "some_file") // *os.File | The file to attach via multipart form encoding.  File size may not exceed 10MB.
 	notes := "notes_example" // string | Optional notes about the file (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -63,7 +63,7 @@ Other parameters are passed through a pointer to a apiAttachFileToTransactionReq
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **file** | ***os.File** | The file to attach via multipart form encoding.  File size may not exceed 10MB.  | 
+ **file** | ***os.File** | The file to attach via multipart form encoding.  File size may not exceed 10MB. | 
  **notes** | **string** | Optional notes about the file | 
 
 ### Return type
@@ -72,7 +72,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -140,7 +140,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -210,7 +210,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 

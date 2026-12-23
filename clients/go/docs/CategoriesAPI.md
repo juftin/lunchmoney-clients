@@ -66,7 +66,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -100,7 +100,7 @@ import (
 
 func main() {
 	id := int32(83) // int32 | ID of the category to delete
-	force := true // bool | Set to `true` to force deletion even if there are dependencies (optional) (default to false)
+	force := true // bool | Set to `true` to delete the category even when other data still references it. Without it, a category that has references is not deleted, and the response describes what is referencing it.<br><br> A forced delete also deletes any budgets set for the category. Transactions, recurring items and child categories are not deleted. They keep their details and simply lose the category, becoming uncategorized or, for child categories, ungrouped.<br><br> Rules need more attention after a forced delete. A rule that referenced the category loses that reference, so a rule that only set this category, or only matched on it, is disabled. A rule that did other things as well keeps running without the category part. Where the category was a matching condition, that means the rule now applies to more transactions than it did before, so review any rules that used the category after deleting it.<br><br> OAuth clients must have `categories:delete`, `transactions:update`, `budgets:delete`, and `categories:update`; otherwise the request returns a `403` `insufficient_scope` error. (optional) (default to false)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -128,7 +128,7 @@ Other parameters are passed through a pointer to a apiDeleteCategoryRequest stru
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **force** | **bool** | Set to &#x60;true&#x60; to force deletion even if there are dependencies | [default to false]
+ **force** | **bool** | Set to &#x60;true&#x60; to delete the category even when other data still references it. Without it, a category that has references is not deleted, and the response describes what is referencing it.&lt;br&gt;&lt;br&gt; A forced delete also deletes any budgets set for the category. Transactions, recurring items and child categories are not deleted. They keep their details and simply lose the category, becoming uncategorized or, for child categories, ungrouped.&lt;br&gt;&lt;br&gt; Rules need more attention after a forced delete. A rule that referenced the category loses that reference, so a rule that only set this category, or only matched on it, is disabled. A rule that did other things as well keeps running without the category part. Where the category was a matching condition, that means the rule now applies to more transactions than it did before, so review any rules that used the category after deleting it.&lt;br&gt;&lt;br&gt; OAuth clients must have &#x60;categories:delete&#x60;, &#x60;transactions:update&#x60;, &#x60;budgets:delete&#x60;, and &#x60;categories:update&#x60;; otherwise the request returns a &#x60;403&#x60; &#x60;insufficient_scope&#x60; error. | [default to false]
 
 ### Return type
 
@@ -136,7 +136,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -204,7 +204,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -274,7 +274,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -346,7 +346,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 

@@ -1,6 +1,6 @@
 # BalanceHistorySourceDeleted
 
-Source information for balance history whose account has since been deleted. Historical balances are preserved when a user chooses to keep history on account deletion. This object contains details that can be used to display the deleted account in the UI. The `deleted_account_id` can be passed to [PUT /balance_history/deleted/{account_id}/details](#tag/balance-history/PUT/balance_history/deleted/{account_id}/details) to update the archived source metadata. 
+Source information for balance history whose account has since been deleted. Historical balances are preserved when a user chooses to keep history on account deletion. This object contains details that can be used to display the deleted account in the UI. The `deleted_account_id` can be passed to [PUT /balance_history/deleted/{account_id}/details](#tag/balance-history/PUT/balance_history/deleted/{account_id}/details) to update the archived source metadata.
 
 ## Properties
 
