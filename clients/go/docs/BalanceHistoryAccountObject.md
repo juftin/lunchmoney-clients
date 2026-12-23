@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Source** | [**BalanceHistoryAccountObjectSource**](BalanceHistoryAccountObjectSource.md) |  | 
-**Balances** | [**[]BalanceHistoryEntry**](BalanceHistoryEntry.md) | Monthly balance entries for this account source. A &#x60;historical&#x60; entry is a stored snapshot of a past month and includes an &#x60;id&#x60;. A &#x60;current&#x60; entry is an ephemeral snapshot based on the account&#39;s current balances and has no balance-entry &#x60;id&#x60;. On PUT upsert responses, this array includes only the &#x60;type: historical&#x60; entries modified by that request.  | 
+**Balances** | [**[]BalanceHistoryEntry**](BalanceHistoryEntry.md) | Monthly balance entries for this account source. A &#x60;historical&#x60; entry is a stored snapshot of a past month and includes an &#x60;id&#x60;. A &#x60;current&#x60; entry is an ephemeral snapshot based on the account&#39;s current balances and has no balance-entry &#x60;id&#x60;. On PUT upsert responses, this array includes only the &#x60;type: historical&#x60; entries modified by that request. | 
 
 ## Methods
 

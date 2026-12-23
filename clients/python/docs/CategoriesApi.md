@@ -16,10 +16,11 @@ Method | HTTP request | Description
 
 Create a new category or category group
 
-Creates a new category with the given name.<br> If the `is_group` attribute is set to true, a category group is created. In this case, the `children` attribute may be set to an array of category IDs to add to the newly created category group.
+Creates a new category with the given name.<br> If `is_group` is `true`, creates a category group; use `children` to add categories to it. OAuth clients that set `children` may also need `categories:update`; see the `children` property for the exact requirement.
 
 ### Example
 
+* OAuth Authentication (oauth2Security):
 * Bearer (JWT) Authentication (bearerSecurity):
 
 ```python
@@ -39,6 +40,8 @@ configuration = lunchmoney.Configuration(
 # in accordance with the API server security policy.
 # Examples for each auth method are provided below, use the example that
 # satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
 
 # Configure Bearer authorization (JWT): bearerSecurity
 configuration = lunchmoney.Configuration(
@@ -75,7 +78,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -89,6 +92,7 @@ Name | Type | Description  | Notes
 **201** | Category or Category Group Object with the successfully created category or category group. |  -  |
 **400** | Bad Request |  -  |
 **401** | Unauthorized. This error occurs when an invalid API token is passed to the request. |  -  |
+**403** | Forbidden. The OAuth access token is missing one or more scopes required for this request. The &#x60;WWW-Authenticate&#x60; header lists every scope the request requires, including any the client already has. |  * WWW-Authenticate - Bearer challenge identifying the error as &#x60;insufficient_scope&#x60; and listing every scope required for the request as made. When several scopes are required, they appear in one challenge, space-separated. <br>  |
 **429** | Too Many Requests. Retry your request after the number of seconds specified in the retry-after header. |  -  |
 **500** | Internal Server Error. Contact support. |  -  |
 
@@ -99,10 +103,12 @@ Name | Type | Description  | Notes
 
 Delete a category or category group
 
-Attempts to delete the single category or category group specified on the path. By default, this will only work if there are no dependencies, such as existing budgets for the category, categorized transactions, child categories for a category group, categorized recurring items, etc. If there are dependents, this endpoint will return an object that describes the number and type of existing dependencies.
+Attempts to delete the single category or category group specified on the path. By default, this will only work if there are no dependencies, such as existing budgets for the category, categorized transactions, child categories for a category group, categorized recurring items, etc. If there are dependents, this endpoint will return an object that describes the number and type of existing dependencies.<br><br>
+Set `force` to `true` to delete the category anyway.
 
 ### Example
 
+* OAuth Authentication (oauth2Security):
 * Bearer (JWT) Authentication (bearerSecurity):
 
 ```python
@@ -121,6 +127,8 @@ configuration = lunchmoney.Configuration(
 # Examples for each auth method are provided below, use the example that
 # satisfies your auth use case.
 
+configuration.access_token = os.environ["ACCESS_TOKEN"]
+
 # Configure Bearer authorization (JWT): bearerSecurity
 configuration = lunchmoney.Configuration(
     access_token = os.environ["BEARER_TOKEN"]
@@ -131,7 +139,7 @@ with lunchmoney.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = lunchmoney.CategoriesApi(api_client)
     id = 83 # int | ID of the category to delete
-    force = False # bool | Set to `true` to force deletion even if there are dependencies (optional) (default to False)
+    force = False # bool | Set to `true` to delete the category even when other data still references it. Without it, a category that has references is not deleted, and the response describes what is referencing it.<br><br> A forced delete also deletes any budgets set for the category. Transactions, recurring items and child categories are not deleted. They keep their details and simply lose the category, becoming uncategorized or, for child categories, ungrouped.<br><br> Rules need more attention after a forced delete. A rule that referenced the category loses that reference, so a rule that only set this category, or only matched on it, is disabled. A rule that did other things as well keeps running without the category part. Where the category was a matching condition, that means the rule now applies to more transactions than it did before, so review any rules that used the category after deleting it.<br><br> OAuth clients must have `categories:delete`, `transactions:update`, `budgets:delete`, and `categories:update`; otherwise the request returns a `403` `insufficient_scope` error. (optional) (default to False)
 
     try:
         # Delete a category or category group
@@ -148,7 +156,7 @@ with lunchmoney.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **int**| ID of the category to delete | 
- **force** | **bool**| Set to &#x60;true&#x60; to force deletion even if there are dependencies | [optional] [default to False]
+ **force** | **bool**| Set to &#x60;true&#x60; to delete the category even when other data still references it. Without it, a category that has references is not deleted, and the response describes what is referencing it.&lt;br&gt;&lt;br&gt; A forced delete also deletes any budgets set for the category. Transactions, recurring items and child categories are not deleted. They keep their details and simply lose the category, becoming uncategorized or, for child categories, ungrouped.&lt;br&gt;&lt;br&gt; Rules need more attention after a forced delete. A rule that referenced the category loses that reference, so a rule that only set this category, or only matched on it, is disabled. A rule that did other things as well keeps running without the category part. Where the category was a matching condition, that means the rule now applies to more transactions than it did before, so review any rules that used the category after deleting it.&lt;br&gt;&lt;br&gt; OAuth clients must have &#x60;categories:delete&#x60;, &#x60;transactions:update&#x60;, &#x60;budgets:delete&#x60;, and &#x60;categories:update&#x60;; otherwise the request returns a &#x60;403&#x60; &#x60;insufficient_scope&#x60; error. | [optional] [default to False]
 
 ### Return type
 
@@ -156,7 +164,7 @@ void (empty response body)
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -169,6 +177,7 @@ void (empty response body)
 |-------------|-------------|------------------|
 **204** | No Content |  -  |
 **401** | Unauthorized. This error occurs when an invalid API token is passed to the request. |  -  |
+**403** | Forbidden. The OAuth access token is missing one or more scopes required for this request. The &#x60;WWW-Authenticate&#x60; header lists every scope the request requires, including any the client already has. |  * WWW-Authenticate - Bearer challenge identifying the error as &#x60;insufficient_scope&#x60; and listing every scope required for the request as made. When several scopes are required, they appear in one challenge, space-separated. <br>  |
 **404** | Not Found |  -  |
 **422** | Unprocessable Content |  -  |
 **429** | Too Many Requests. Retry your request after the number of seconds specified in the retry-after header. |  -  |
@@ -185,6 +194,7 @@ Retrieve a list of all categories associated with the user's account.
 
 ### Example
 
+* OAuth Authentication (oauth2Security):
 * Bearer (JWT) Authentication (bearerSecurity):
 
 ```python
@@ -203,6 +213,8 @@ configuration = lunchmoney.Configuration(
 # in accordance with the API server security policy.
 # Examples for each auth method are provided below, use the example that
 # satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
 
 # Configure Bearer authorization (JWT): bearerSecurity
 configuration = lunchmoney.Configuration(
@@ -241,7 +253,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -269,6 +281,7 @@ Retrieve details of a specific category or category group by its ID.
 
 ### Example
 
+* OAuth Authentication (oauth2Security):
 * Bearer (JWT) Authentication (bearerSecurity):
 
 ```python
@@ -287,6 +300,8 @@ configuration = lunchmoney.Configuration(
 # in accordance with the API server security policy.
 # Examples for each auth method are provided below, use the example that
 # satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
 
 # Configure Bearer authorization (JWT): bearerSecurity
 configuration = lunchmoney.Configuration(
@@ -323,7 +338,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -353,9 +368,11 @@ You may submit the response from a `GET /categories/{id}` as the request body; h
 It is also possible to provide only the properties to be updated in the request body, as long as the request includes at least one of the properties that is not listed above. For example, a request body that contains only a `name` property is valid.<br><br>
 It is not possible to use this API to convert a category to a category group, or vice versa, so while submitting a request body with the `is_group` property is tolerated, it will result in an error response if the value is changed.<br><br>
 It is possible to modify the children of an existing category group with this API by setting the `children` attribute. If this is set, it will replace the existing children with the newly specified children. If the intention is to add or remove a single category, it is more straightforward to update the child category by specifying the new `group_id` attribute. If the goal is to add multiple new children or remove multiple existing children, it is recommended to first call the `GET /categories/{id}` endpoint to get the existing children and then modify the list as desired.<br><br>
+String values in `children` name categories that do not exist yet and are created as part of this request. OAuth clients that include one or more strings in `children` must have both `categories:update` and `categories:create`; otherwise the request returns a `403` `insufficient_scope` error.
 
 ### Example
 
+* OAuth Authentication (oauth2Security):
 * Bearer (JWT) Authentication (bearerSecurity):
 
 ```python
@@ -375,6 +392,8 @@ configuration = lunchmoney.Configuration(
 # in accordance with the API server security policy.
 # Examples for each auth method are provided below, use the example that
 # satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
 
 # Configure Bearer authorization (JWT): bearerSecurity
 configuration = lunchmoney.Configuration(
@@ -413,7 +432,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -427,6 +446,7 @@ Name | Type | Description  | Notes
 **200** | Category or Category Group updated successfully |  -  |
 **400** | Bad Request |  -  |
 **401** | Unauthorized. This error occurs when an invalid API token is passed to the request. |  -  |
+**403** | Forbidden. The OAuth access token is missing one or more scopes required for this request. The &#x60;WWW-Authenticate&#x60; header lists every scope the request requires, including any the client already has. |  * WWW-Authenticate - Bearer challenge identifying the error as &#x60;insufficient_scope&#x60; and listing every scope required for the request as made. When several scopes are required, they appear in one challenge, space-separated. <br>  |
 **404** | Not Found |  -  |
 **429** | Too Many Requests. Retry your request after the number of seconds specified in the retry-after header. |  -  |
 **500** | Internal Server Error. Contact support. |  -  |

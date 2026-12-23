@@ -1,15 +1,15 @@
 # BalanceHistoryUpdateItemRequestObject
 
-A single monthly balance entry to upsert. Request bodies use this shape. Responses return `type: historical` entries instead. 
+A single monthly balance entry to upsert. Request bodies use this shape. Responses return `type: historical` entries instead.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**month** | **str** | Calendar month to upsert, in YYYY-MM format. Must be a past month. The current month cannot be written through PUT endpoints.  | 
+**month** | **str** | Calendar month to upsert, in YYYY-MM format. Must be a past month. The current month cannot be written through PUT endpoints. | 
 **balance** | [**BalanceHistoryUpdateItemRequestObjectBalance**](BalanceHistoryUpdateItemRequestObjectBalance.md) |  | 
 **id** | **int** | System-defined balance history entry id. Ignored if set. | [optional] 
-**symbol** | **str** | Optional for crypto balances. If set, it must match the account&#39;s symbol. Tolerated for deleted-account balances. Do not provide this for manual or Plaid balances. On the synced crypto path endpoint, if provided it must match the &#x60;symbol&#x60; path parameter.  | [optional] 
+**symbol** | **str** | Optional for crypto balances. If set, it must match the account&#39;s symbol. Tolerated for deleted-account balances. Do not provide this for manual or Plaid balances. On the synced crypto path endpoint, if provided it must match the &#x60;symbol&#x60; path parameter. | [optional] 
 **crypto_balance** | **str** | Optional crypto quantity for crypto_manual, crypto_synced, and deleted balances. Do not provide this for manual or Plaid balances. | [optional] 
 **currency** | [**CurrencyEnum**](CurrencyEnum.md) | Optional currency for this balance entry. If omitted, it defaults to the account currency for manual/Plaid accounts, or the user&#39;s primary currency for crypto/deleted accounts. | [optional] 
 **to_base** | **float** | System-defined historical balance converted to the user&#39;s primary currency. Ignored if set. Use &#x60;balance&#x60; to update the historical balance. | [optional] 
