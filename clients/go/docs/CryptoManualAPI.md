@@ -68,7 +68,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -134,7 +134,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -168,7 +168,7 @@ import (
 
 func main() {
 	id := int32(22001) // int32 | ID of the manual crypto balance to delete
-	keepHistory := true // bool | Explicitly set to `true` to preserve balance history, or `false` to remove associated history during deletion. This must be set if the account has a balance history. (optional)
+	keepHistory := true // bool | Explicitly set to `true` to preserve balance history, or `false` to remove associated history during deletion. This must be set if the account has a balance history.<br><br> An omitted or `true` value does not require an additional OAuth scope. OAuth clients that set `keep_history` to `false` must have both `crypto_manual:delete` and `balance_history:delete`; otherwise the request returns a `403` `insufficient_scope` error.<br><br> That `403` is returned before the account is looked up, so a request with `keep_history` set to `false` and without the required scopes returns `403` rather than `404` even when the id does not exist. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -196,7 +196,7 @@ Other parameters are passed through a pointer to a apiDeleteCryptoManualRequest 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **keepHistory** | **bool** | Explicitly set to &#x60;true&#x60; to preserve balance history, or &#x60;false&#x60; to remove associated history during deletion. This must be set if the account has a balance history. | 
+ **keepHistory** | **bool** | Explicitly set to &#x60;true&#x60; to preserve balance history, or &#x60;false&#x60; to remove associated history during deletion. This must be set if the account has a balance history.&lt;br&gt;&lt;br&gt; An omitted or &#x60;true&#x60; value does not require an additional OAuth scope. OAuth clients that set &#x60;keep_history&#x60; to &#x60;false&#x60; must have both &#x60;crypto_manual:delete&#x60; and &#x60;balance_history:delete&#x60;; otherwise the request returns a &#x60;403&#x60; &#x60;insufficient_scope&#x60; error.&lt;br&gt;&lt;br&gt; That &#x60;403&#x60; is returned before the account is looked up, so a request with &#x60;keep_history&#x60; set to &#x60;false&#x60; and without the required scopes returns &#x60;403&#x60; rather than &#x60;404&#x60; even when the id does not exist. | 
 
 ### Return type
 
@@ -204,7 +204,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -265,7 +265,7 @@ Other parameters are passed through a pointer to a apiGetAllCryptoManualRequest 
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -326,7 +326,7 @@ Other parameters are passed through a pointer to a apiGetAllCryptocurrenciesRequ
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -396,7 +396,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -468,7 +468,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 

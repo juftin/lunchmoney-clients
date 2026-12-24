@@ -66,7 +66,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -100,7 +100,7 @@ import (
 
 func main() {
 	id := int32(94319) // int32 | ID of the tag to delete
-	force := true // bool | Set to true to force deletion even if there are dependencies (optional) (default to false)
+	force := true // bool | Set to `true` to delete the tag even when transactions or rules still carry it. Without it, a tag with dependents is not deleted, and the response describes what is carrying it.<br><br> A forced delete removes the tag from any transactions and rules that carried it. Those transactions and rules are not deleted; they simply lose the tag.<br><br> OAuth clients must have both `tags:delete` and `transactions:update`; otherwise the request returns a `403` `insufficient_scope` error. (optional) (default to false)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -128,7 +128,7 @@ Other parameters are passed through a pointer to a apiDeleteTagRequest struct vi
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **force** | **bool** | Set to true to force deletion even if there are dependencies | [default to false]
+ **force** | **bool** | Set to &#x60;true&#x60; to delete the tag even when transactions or rules still carry it. Without it, a tag with dependents is not deleted, and the response describes what is carrying it.&lt;br&gt;&lt;br&gt; A forced delete removes the tag from any transactions and rules that carried it. Those transactions and rules are not deleted; they simply lose the tag.&lt;br&gt;&lt;br&gt; OAuth clients must have both &#x60;tags:delete&#x60; and &#x60;transactions:update&#x60;; otherwise the request returns a &#x60;403&#x60; &#x60;insufficient_scope&#x60; error. | [default to false]
 
 ### Return type
 
@@ -136,7 +136,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -197,7 +197,7 @@ Other parameters are passed through a pointer to a apiGetAllTagsRequest struct v
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -267,7 +267,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -339,7 +339,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 

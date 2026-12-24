@@ -1,6 +1,6 @@
 # BalanceHistoryAccountObjectSource
 
-Identifies the account these balance entries belong to. The shape varies by `source.type`. Each source type exposes a type-specific account id field (`manual_account_id`, `plaid_account_id`, `crypto_manual_id`, `crypto_synced_id`, or `deleted_account_id`). 
+Identifies the account these balance entries belong to. The shape varies by `source.type`. Each source type exposes a type-specific account id field (`manual_account_id`, `plaid_account_id`, `crypto_manual_id`, `crypto_synced_id`, or `deleted_account_id`).
 
 ## Properties
 
