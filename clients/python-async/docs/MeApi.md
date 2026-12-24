@@ -22,6 +22,7 @@ Returns settings for the current budget account. These settings apply regardless
 
 ### Example
 
+* OAuth Authentication (oauth2Security):
 * Bearer (JWT) Authentication (bearerSecurity):
 
 ```python
@@ -40,6 +41,8 @@ configuration = lunchmoney.Configuration(
 # in accordance with the API server security policy.
 # Examples for each auth method are provided below, use the example that
 # satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
 
 # Configure Bearer authorization (JWT): bearerSecurity
 configuration = lunchmoney.Configuration(
@@ -72,7 +75,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -95,18 +98,11 @@ This endpoint does not need any parameter.
 
 Get current user
 
-Get details about the user associated with the supplied authorization
-token.<p> Use [/me/user/settings](#tag/me/GET/me/user/settings) for
-user-wide preferences,
-[/me/account/settings](#tag/me/GET/me/account/settings) for account-wide
-preferences, and
-[/me/user/account/settings](#tag/me/GET/me/user/account/settings) for
-preferences specific to the current user and budget account.
-Properties such as `primary_currency` and `budget_name` remain on this
-response for backwards compatibility.
+Get details about the user associated with the supplied authorization token.<p> Use [/me/user/settings](#tag/me/GET/me/user/settings) for user-wide preferences, [/me/account/settings](#tag/me/GET/me/account/settings) for account-wide preferences, and [/me/user/account/settings](#tag/me/GET/me/user/account/settings) for preferences specific to the current user and budget account. Properties such as `primary_currency` and `budget_name` remain on this response for backwards compatibility.
 
 ### Example
 
+* OAuth Authentication (oauth2Security):
 * Bearer (JWT) Authentication (bearerSecurity):
 
 ```python
@@ -125,6 +121,8 @@ configuration = lunchmoney.Configuration(
 # in accordance with the API server security policy.
 # Examples for each auth method are provided below, use the example that
 # satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
 
 # Configure Bearer authorization (JWT): bearerSecurity
 configuration = lunchmoney.Configuration(
@@ -157,7 +155,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -184,6 +182,7 @@ Returns settings specific to the authorized user within the current budget accou
 
 ### Example
 
+* OAuth Authentication (oauth2Security):
 * Bearer (JWT) Authentication (bearerSecurity):
 
 ```python
@@ -202,6 +201,8 @@ configuration = lunchmoney.Configuration(
 # in accordance with the API server security policy.
 # Examples for each auth method are provided below, use the example that
 # satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
 
 # Configure Bearer authorization (JWT): bearerSecurity
 configuration = lunchmoney.Configuration(
@@ -234,7 +235,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -261,6 +262,7 @@ Returns display and formatting preferences for the authorized user. These settin
 
 ### Example
 
+* OAuth Authentication (oauth2Security):
 * Bearer (JWT) Authentication (bearerSecurity):
 
 ```python
@@ -279,6 +281,8 @@ configuration = lunchmoney.Configuration(
 # in accordance with the API server security policy.
 # Examples for each auth method are provided below, use the example that
 # satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
 
 # Configure Bearer authorization (JWT): bearerSecurity
 configuration = lunchmoney.Configuration(
@@ -311,7 +315,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -334,14 +338,11 @@ This endpoint does not need any parameter.
 
 Update account settings
 
-Updates account-level settings for the budget account
-associated with the authorized API token. Submit the full response from
-`GET /me/account/settings` with one or more properties changed, or
-provide only the properties to update. The request body must include at
-least one property.
+Updates account-level settings for the budget account associated with the authorized API token. Submit the full response from `GET /me/account/settings` with one or more properties changed, or provide only the properties to update. The request body must include at least one property.
 
 ### Example
 
+* OAuth Authentication (oauth2Security):
 * Bearer (JWT) Authentication (bearerSecurity):
 
 ```python
@@ -361,6 +362,8 @@ configuration = lunchmoney.Configuration(
 # in accordance with the API server security policy.
 # Examples for each auth method are provided below, use the example that
 # satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
 
 # Configure Bearer authorization (JWT): bearerSecurity
 configuration = lunchmoney.Configuration(
@@ -397,7 +400,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -421,14 +424,11 @@ Name | Type | Description  | Notes
 
 Update user account settings
 
-Updates settings specific to the authorized user within the current
-budget account. Submit the full response from
-`GET /me/user/account/settings` with one or more properties changed, or
-provide only the properties to update. The request body must include at
-least one property.
+Updates settings specific to the authorized user within the current budget account. Submit the full response from `GET /me/user/account/settings` with one or more properties changed, or provide only the properties to update. The request body must include at least one property.
 
 ### Example
 
+* OAuth Authentication (oauth2Security):
 * Bearer (JWT) Authentication (bearerSecurity):
 
 ```python
@@ -448,6 +448,8 @@ configuration = lunchmoney.Configuration(
 # in accordance with the API server security policy.
 # Examples for each auth method are provided below, use the example that
 # satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
 
 # Configure Bearer authorization (JWT): bearerSecurity
 configuration = lunchmoney.Configuration(
@@ -484,7 +486,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -508,17 +510,11 @@ Name | Type | Description  | Notes
 
 Update user settings
 
-Updates user-level display and formatting preferences for the user
-associated with the authorized API token. Submit the full response from
-`GET /me/user/settings` with one or more properties changed, or provide
-only the properties to update. The request body must include at least
-one property.<p> Updating
-`show_debits_as_negative` affects display in the Lunch Money app only.
-Amount fields in API responses always use positive values for debits and
-negative values for credits.
+Updates user-level display and formatting preferences for the user associated with the authorized API token. Submit the full response from `GET /me/user/settings` with one or more properties changed, or provide only the properties to update. The request body must include at least one property.<p> Updating `show_debits_as_negative` affects display in the Lunch Money app only. Amount fields in API responses always use positive values for debits and negative values for credits.
 
 ### Example
 
+* OAuth Authentication (oauth2Security):
 * Bearer (JWT) Authentication (bearerSecurity):
 
 ```python
@@ -538,6 +534,8 @@ configuration = lunchmoney.Configuration(
 # in accordance with the API server security policy.
 # Examples for each auth method are provided below, use the example that
 # satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
 
 # Configure Bearer authorization (JWT): bearerSecurity
 configuration = lunchmoney.Configuration(
@@ -574,7 +572,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 

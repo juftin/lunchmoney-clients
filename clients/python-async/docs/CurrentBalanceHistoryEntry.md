@@ -1,6 +1,6 @@
 # CurrentBalanceHistoryEntry
 
-An ephemeral snapshot based on the account's current balances. It may change between requests. 
+An ephemeral snapshot based on the account's current balances. It may change between requests.
 
 ## Properties
 

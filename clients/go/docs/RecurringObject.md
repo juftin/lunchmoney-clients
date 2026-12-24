@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **CreatedBy** | **int32** | The ID of the user who created the recurring item. | 
 **CreatedAt** | **time.Time** | Date/time the recurring item was created in ISO 8601 extended format. | 
 **UpdatedAt** | **time.Time** | Date/time the recurring item was updated in ISO 8601 extended format. | 
-**Source** | **string** | This can be one of four values: - &#x60;manual&#x60;: User created this recurring item manually from the Recurring Items page - &#x60;transaction&#x60;: User created this by converting a transaction from the Transactions page - &#x60;system&#x60;: Recurring item was created by the system on transaction import - &#x60;null&#x60;: Some older recurring items may not have a source.  | 
+**Source** | **string** | This can be one of four values: - &#x60;manual&#x60;: User created this recurring item manually from the Recurring Items page - &#x60;transaction&#x60;: User created this by converting a transaction from the Transactions page - &#x60;system&#x60;: Recurring item was created by the system on transaction import - &#x60;null&#x60;: Some older recurring items may not have a source. | 
 
 ## Methods
 

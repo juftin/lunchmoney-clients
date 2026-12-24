@@ -20,6 +20,7 @@ Creates a new tag with the given name
 
 ### Example
 
+* OAuth Authentication (oauth2Security):
 * Bearer (JWT) Authentication (bearerSecurity):
 
 ```python
@@ -39,6 +40,8 @@ configuration = lunchmoney.Configuration(
 # in accordance with the API server security policy.
 # Examples for each auth method are provided below, use the example that
 # satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
 
 # Configure Bearer authorization (JWT): bearerSecurity
 configuration = lunchmoney.Configuration(
@@ -75,7 +78,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -99,11 +102,13 @@ Name | Type | Description  | Notes
 
 Delete a tag
 
-Deletes the tag with the ID specified on the path.<br>
-If transactions or rules exist with the tag, a dependents object is returned and the tag is not deleted. This behavior can be overridden by setting the `force` parameter to `true`.
+Deletes the tag with the ID specified on the path.<br><br>
+If transactions or rules exist with the tag, a dependents object is returned and the tag is not deleted.<br><br>
+Set `force` to `true` to delete the tag anyway.
 
 ### Example
 
+* OAuth Authentication (oauth2Security):
 * Bearer (JWT) Authentication (bearerSecurity):
 
 ```python
@@ -122,6 +127,8 @@ configuration = lunchmoney.Configuration(
 # Examples for each auth method are provided below, use the example that
 # satisfies your auth use case.
 
+configuration.access_token = os.environ["ACCESS_TOKEN"]
+
 # Configure Bearer authorization (JWT): bearerSecurity
 configuration = lunchmoney.Configuration(
     access_token = os.environ["BEARER_TOKEN"]
@@ -132,7 +139,7 @@ async with lunchmoney.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = lunchmoney.TagsApi(api_client)
     id = 94319 # int | ID of the tag to delete
-    force = False # bool | Set to true to force deletion even if there are dependencies (optional) (default to False)
+    force = False # bool | Set to `true` to delete the tag even when transactions or rules still carry it. Without it, a tag with dependents is not deleted, and the response describes what is carrying it.<br><br> A forced delete removes the tag from any transactions and rules that carried it. Those transactions and rules are not deleted; they simply lose the tag.<br><br> OAuth clients must have both `tags:delete` and `transactions:update`; otherwise the request returns a `403` `insufficient_scope` error. (optional) (default to False)
 
     try:
         # Delete a tag
@@ -149,7 +156,7 @@ async with lunchmoney.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **int**| ID of the tag to delete | 
- **force** | **bool**| Set to true to force deletion even if there are dependencies | [optional] [default to False]
+ **force** | **bool**| Set to &#x60;true&#x60; to delete the tag even when transactions or rules still carry it. Without it, a tag with dependents is not deleted, and the response describes what is carrying it.&lt;br&gt;&lt;br&gt; A forced delete removes the tag from any transactions and rules that carried it. Those transactions and rules are not deleted; they simply lose the tag.&lt;br&gt;&lt;br&gt; OAuth clients must have both &#x60;tags:delete&#x60; and &#x60;transactions:update&#x60;; otherwise the request returns a &#x60;403&#x60; &#x60;insufficient_scope&#x60; error. | [optional] [default to False]
 
 ### Return type
 
@@ -157,7 +164,7 @@ void (empty response body)
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -170,6 +177,7 @@ void (empty response body)
 |-------------|-------------|------------------|
 **204** | No Content |  -  |
 **401** | Unauthorized. This error occurs when an invalid API token is passed to the request. |  -  |
+**403** | Forbidden. The OAuth access token is missing one or more scopes required for this request. The &#x60;WWW-Authenticate&#x60; header lists every scope the request requires, including any the client already has. |  * WWW-Authenticate - Bearer challenge identifying the error as &#x60;insufficient_scope&#x60; and listing every scope required for the request as made. When several scopes are required, they appear in one challenge, space-separated. <br>  |
 **404** | Not Found |  -  |
 **422** | Unprocessable Content |  -  |
 **429** | Too Many Requests. Retry your request after the number of seconds specified in the retry-after header. |  -  |
@@ -186,6 +194,7 @@ Retrieve a list of all tags associated with the user's account.
 
 ### Example
 
+* OAuth Authentication (oauth2Security):
 * Bearer (JWT) Authentication (bearerSecurity):
 
 ```python
@@ -204,6 +213,8 @@ configuration = lunchmoney.Configuration(
 # in accordance with the API server security policy.
 # Examples for each auth method are provided below, use the example that
 # satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
 
 # Configure Bearer authorization (JWT): bearerSecurity
 configuration = lunchmoney.Configuration(
@@ -236,7 +247,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -264,6 +275,7 @@ Retrieve the details of a specific tag with the specified ID.
 
 ### Example
 
+* OAuth Authentication (oauth2Security):
 * Bearer (JWT) Authentication (bearerSecurity):
 
 ```python
@@ -282,6 +294,8 @@ configuration = lunchmoney.Configuration(
 # in accordance with the API server security policy.
 # Examples for each auth method are provided below, use the example that
 # satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
 
 # Configure Bearer authorization (JWT): bearerSecurity
 configuration = lunchmoney.Configuration(
@@ -318,7 +332,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 
@@ -349,6 +363,7 @@ It is also possible to provide only the properties to be updated in the request 
 
 ### Example
 
+* OAuth Authentication (oauth2Security):
 * Bearer (JWT) Authentication (bearerSecurity):
 
 ```python
@@ -368,6 +383,8 @@ configuration = lunchmoney.Configuration(
 # in accordance with the API server security policy.
 # Examples for each auth method are provided below, use the example that
 # satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
 
 # Configure Bearer authorization (JWT): bearerSecurity
 configuration = lunchmoney.Configuration(
@@ -406,7 +423,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerSecurity](../README.md#bearerSecurity)
+[oauth2Security](../README.md#oauth2Security), [bearerSecurity](../README.md#bearerSecurity)
 
 ### HTTP request headers
 

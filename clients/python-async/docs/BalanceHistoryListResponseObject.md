@@ -1,6 +1,6 @@
 # BalanceHistoryListResponseObject
 
-List response for balance history GET endpoints. Entries are grouped by account source under `balance_history`. 
+List response for balance history GET endpoints. Entries are grouped by account source under `balance_history`.
 
 ## Properties
 
